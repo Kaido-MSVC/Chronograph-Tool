@@ -55,7 +55,7 @@ Windows 桌面用的碼表與倒數計時器，能自動記錄每次計時，並
 | 執行階段 | Microsoft.NETCore.App 11.0.0 |
 | TargetFramework | `net11.0-windows` |
 | C# | 15.0（`LangVersion` 明確設定；SDK 11.0.100 的預設版本，非 preview） |
-| Avalonia / Avalonia.Desktop / Avalonia.Themes.Fluent | 12.1.6 |
+| Avalonia / Avalonia.Desktop / Avalonia.Themes.Fluent | 12.2.1 |
 | CommunityToolkit.Mvvm | 8.4.2 |
 | xunit.v3（含 xunit.v3.mtp-v2） | 4.0.3 |
 | Microsoft.Testing.Platform | 2.5.2（xunit.v3 的相依套件） |

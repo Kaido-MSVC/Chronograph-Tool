@@ -14,11 +14,11 @@ Chronograph Tool 本身以 MIT 授權釋出（見 LICENSE）。
 元件清單
 ================================================================================
 
-[Avalonia 12.1.6] 授權：MIT（條文見第 1 節）
+[Avalonia 12.2.1] 授權：MIT（條文見第 1 節）
   套件：Avalonia、Avalonia.Desktop、Avalonia.Themes.Fluent、Avalonia.Skia、
         Avalonia.HarfBuzz、Avalonia.Win32、Avalonia.Native、Avalonia.X11、
         Avalonia.FreeDesktop、Avalonia.FreeDesktop.AtSpi、
-        Avalonia.Remote.Protocol（皆為 12.1.6）
+        Avalonia.Remote.Protocol（皆為 12.2.1）
   檔案：Avalonia*.dll（共 22 個）
   著作權：Copyright (c) AvaloniaUI OÜ
           （取自 GitHub 原始碼庫的 licence.md）
@@ -58,7 +58,7 @@ Chronograph Tool 本身以 MIT 授權釋出（見 LICENSE）。
   原生程式庫 libHarfBuzzSharp.dll 內含 HarfBuzz（"Old MIT" 授權），
   著作權人與條文見第 5 節 HarfBuzz 段落。
 
-[MicroCom.Runtime 0.11.6] 授權：MIT（條文見第 1 節）
+[MicroCom.Runtime 0.11.7] 授權：MIT（條文見第 1 節）
   檔案：MicroCom.Runtime.dll
   著作權：Copyright 2021 © Nikita Tsukanov
   網址：https://github.com/kekekeks/MicroCom
@@ -69,7 +69,7 @@ Chronograph Tool 本身以 MIT 授權釋出（見 LICENSE）。
   網址：https://github.com/tmds/Tmds.DBus
 
 未列入（不會進入發行版）：
-- Avalonia.BuildServices 11.3.2：僅在建置時使用的 MSBuild 工具，不會複製到發行版。
+- Avalonia.BuildServices 12.0.0：僅在建置時使用的 MSBuild 工具，不會複製到發行版。
 - HarfBuzzSharp／SkiaSharp 的 NativeAssets.Linux、NativeAssets.macOS、NativeAssets.WebAssembly：
   其他平台的原生程式庫，win-x64 發行版不包含。
 
@@ -93,8 +93,8 @@ MIT License
 Copyright (c) AvaloniaUI OÜ
   (Avalonia,Avalonia.Desktop, Avalonia.Themes.Fluent, Avalonia.Skia, Avalonia.HarfBuzz,
    Avalonia.Win32, Avalonia.Native, Avalonia.X11, Avalonia.FreeDesktop,
-   Avalonia.FreeDesktop.AtSpi, Avalonia.Remote.Protocol 12.1.6)
-Copyright 2021 © Nikita Tsukanov (MicroCom.Runtime 0.11.6)
+   Avalonia.FreeDesktop.AtSpi, Avalonia.Remote.Protocol 12.2.1)
+Copyright 2021 © Nikita Tsukanov (MicroCom.Runtime 0.11.7)
 Tom Deseyn (Tmds.DBus.Protocol 0.94.1)
 
 Permission is hereby granted, free of charge, to any person obtaining a copy of this software and
