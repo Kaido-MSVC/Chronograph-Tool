@@ -28,6 +28,12 @@ internal static partial class NativeMethods
         FlashWindowEx(ref info);
     }
 
+    /// <summary>作業系統目前是否把視窗視為最大化（不受 Avalonia 事件順序影響）。</summary>
+    public static bool IsMaximized(nint hwnd) => hwnd != 0 && IsZoomed(hwnd);
+
+    /// <summary>作業系統目前是否把視窗視為最小化。</summary>
+    public static bool IsMinimized(nint hwnd) => hwnd != 0 && IsIconic(hwnd);
+
     [StructLayout(LayoutKind.Sequential)]
     private struct FlashWindowInfo
     {
@@ -45,4 +51,12 @@ internal static partial class NativeMethods
     [LibraryImport("user32.dll")]
     [return: MarshalAs(UnmanagedType.Bool)]
     private static partial bool FlashWindowEx(ref FlashWindowInfo info);
+
+    [LibraryImport("user32.dll")]
+    [return: MarshalAs(UnmanagedType.Bool)]
+    private static partial bool IsZoomed(nint hwnd);
+
+    [LibraryImport("user32.dll")]
+    [return: MarshalAs(UnmanagedType.Bool)]
+    private static partial bool IsIconic(nint hwnd);
 }

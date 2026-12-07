@@ -5,14 +5,15 @@ using Avalonia.Input;
 using Avalonia.Interactivity;
 using Avalonia.VisualTree;
 using ChronographTool.Models;
+using ChronographTool.Services;
 using ChronographTool.ViewModels;
 
 namespace ChronographTool.Views;
 
 public partial class MainWindow : Window
 {
-    private PixelPoint normalPosition;
-    private Size normalSize;
+    // 在建構子的 RestoreGeometry 建立；之前觸發的屬性變更不需要記錄。
+    private WindowGeometryTracker? geometry;
     private bool spaceHandled;
     // 進入全螢幕前的狀態（一般或最大化），離開與存設定時使用。
     private WindowState stateBeforeFullScreen = WindowState.Normal;
@@ -29,8 +30,8 @@ public partial class MainWindow : Window
 
         AddHandler(KeyDownEvent, OnPreviewKeyDown, RoutingStrategies.Tunnel);
         AddHandler(KeyUpEvent, OnPreviewKeyUp, RoutingStrategies.Tunnel);
-        PositionChanged += (_, _) => TrackNormalBounds();
-        SizeChanged += (_, _) => TrackNormalBounds();
+        PositionChanged += (_, _) => ObserveGeometry();
+        SizeChanged += (_, _) => ObserveGeometry();
         Closing += OnClosing;
     }
 
@@ -98,13 +99,16 @@ public partial class MainWindow : Window
     protected override void OnPropertyChanged(AvaloniaPropertyChangedEventArgs change)
     {
         base.OnPropertyChanged(change);
+        if (change.Property != WindowStateProperty) return;
+        var (oldState, newState) = change.GetOldAndNewValue<WindowState>();
+
         // 從全螢幕頂端浮出的標題列按最大化／最小化等，視窗會自行離開全螢幕；同步回 ViewModel 以還原版面。
-        if (change.Property == WindowStateProperty
-            && change.GetNewValue<WindowState>() != WindowState.FullScreen
-            && ViewModel is { IsFullScreen: true } vm)
-        {
+        if (newState != WindowState.FullScreen && ViewModel is { IsFullScreen: true } vm)
             vm.IsFullScreen = false;
-        }
+
+        // 從最大化還原時，一般狀態的位置與大小在 WindowState 變回 Normal 之前就已送達，這裡補記一次。
+        // 離開全螢幕則不必：此時尚未套回原本的位置，之後的 PositionChanged／SizeChanged 會帶來正確值。
+        if (oldState != WindowState.FullScreen) ObserveGeometry();
     }
 
     /// <summary>收尾：存備註、進行中的計時、設定與視窗位置。可重複呼叫。</summary>
@@ -174,8 +178,7 @@ public partial class MainWindow : Window
         }
 
         if (s.WindowMaximized) WindowState = WindowState.Maximized;
-        normalPosition = Position;
-        normalSize = new Size(Width, Height);
+        geometry = new WindowGeometryTracker(Position, new Size(Width, Height));
     }
 
     /// <summary>標題列附近要落在某個螢幕的工作區內，避免螢幕配置改變後視窗跑到看不到的地方。</summary>
@@ -185,23 +188,25 @@ public partial class MainWindow : Window
         return Screens.All.Any(screen => screen.WorkingArea.Contains(probe));
     }
 
-    private void TrackNormalBounds()
+    private nint Hwnd => TryGetPlatformHandle()?.Handle ?? 0;
+
+    private void ObserveGeometry()
     {
-        // 切換全螢幕的過程中可能短暫回報 Normal 狀態與全螢幕尺寸，不要記成一般視窗大小。
-        if (WindowState != WindowState.Normal || ViewModel is { IsFullScreen: true }) return;
-        normalPosition = Position;
-        normalSize = ClientSize;
+        // 切換全螢幕的過程中 WindowState 可能短暫是 Normal 而尺寸仍是全螢幕，因此也看 ViewModel 的要求。
+        bool isNormal = WindowGeometryTracker.IsNormal(
+            WindowState, NativeMethods.IsMaximized(Hwnd), NativeMethods.IsMinimized(Hwnd),
+            fullScreenRequested: ViewModel is { IsFullScreen: true });
+        geometry?.Observe(isNormal, Position, ClientSize);
     }
 
     private void WriteGeometry(AppSettings s)
     {
-        TrackNormalBounds();
+        if (geometry is null) return;
+        ObserveGeometry();
         // 全螢幕中關閉：存進入全螢幕前的狀態，下次以一般或最大化開啟。
-        var state = WindowState == WindowState.FullScreen ? stateBeforeFullScreen : WindowState;
-        s.WindowMaximized = state == WindowState.Maximized;
-        s.WindowX = normalPosition.X;
-        s.WindowY = normalPosition.Y;
-        s.WindowWidth = normalSize.Width;
-        s.WindowHeight = normalSize.Height;
+        bool maximized = WindowState == WindowState.FullScreen
+            ? stateBeforeFullScreen == WindowState.Maximized
+            : WindowState == WindowState.Maximized || NativeMethods.IsMaximized(Hwnd);
+        geometry.WriteTo(s, maximized);
     }
 }
