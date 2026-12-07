@@ -150,6 +150,12 @@
         <Style Selector="^ /template/ Button#PART_FullScreenButton">
           <Setter Property="IsVisible" Value="False" />
         </Style>
+        <!-- 標題列按鈕（含全螢幕時從頂端浮出的那組）不接受鍵盤焦點，與 Windows 原生標題列一致。
+             這些按鈕在 Window 的內容之外，焦點一旦落在上面（按 Tab 或用滑鼠點過），按鍵事件就不會經過
+             Window，主視窗的快捷鍵（空白鍵、R、F11…）會全部失效。 -->
+        <Style Selector="^ /template/ Button">
+          <Setter Property="Focusable" Value="False" />
+        </Style>
       </ControlTheme>
     </ResourceDictionary>
   </Application.Resources>
@@ -295,7 +301,7 @@
     <Style Selector="Button.fullScreenToggle">
       <Setter Property="Padding" Value="8" />
       <Setter Property="CornerRadius" Value="6" />
-      <Setter Property="ToolTip.Tip" Value="全螢幕（F11）" />
+      <Setter Property="ToolTip.Tip" Value="全螢幕（F11 或 F）" />
       <Setter Property="AutomationProperties.Name" Value="全螢幕" />
     </Style>
     <Style Selector="Button.fullScreenToggle Path">
@@ -310,7 +316,7 @@
       <Setter Property="IsVisible" Value="False" />
     </Style>
     <Style Selector=":is(Window).fullscreen Button.fullScreenToggle">
-      <Setter Property="ToolTip.Tip" Value="離開全螢幕（Esc 或 F11）" />
+      <Setter Property="ToolTip.Tip" Value="離開全螢幕（Esc、F11 或 F）" />
       <Setter Property="AutomationProperties.Name" Value="離開全螢幕" />
     </Style>
     <Style Selector=":is(Window).fullscreen Button.fullScreenToggle Path.enterIcon">

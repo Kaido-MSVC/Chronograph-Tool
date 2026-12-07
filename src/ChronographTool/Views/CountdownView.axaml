@@ -89,6 +89,8 @@
         <Border Classes="kbd"><TextBlock Text="R" /></Border>
         <TextBlock Text="重置" Margin="0,0,8,0" />
         <Border Classes="kbd"><TextBlock Text="F11" /></Border>
+        <TextBlock Text="／" />
+        <Border Classes="kbd"><TextBlock Text="F" /></Border>
         <TextBlock Text="全螢幕　·　時間到或中途重置都會自動存成紀錄" />
       </StackPanel>
     </StackPanel>

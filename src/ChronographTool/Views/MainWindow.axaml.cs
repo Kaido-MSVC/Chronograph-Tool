@@ -125,19 +125,11 @@ public partial class MainWindow : Window
 
     private void OnPreviewKeyDown(object? sender, KeyEventArgs e)
     {
-        if (ViewModel is not { } vm || e.KeyModifiers != KeyModifiers.None) return;
+        // 所有快捷鍵都在這裡（Window 的 tunnel 階段）處理，比任何子控制項都先收到。
+        // 前提是焦點在 Window 的內容裡：自畫標題列的按鈕在 Window 之外，已在 App.axaml 設為不可取得焦點。
+        if (ViewModel is not { } vm) return;
 
-        ShortcutAction? action = ShortcutKey(e) switch
-        {
-            // F11／Esc 不會輸入文字，焦點在輸入框時也有效。
-            PhysicalKey.F11 => ShortcutAction.ToggleFullScreen,
-            PhysicalKey.Escape => ShortcutAction.ExitFullScreen,
-            _ when IsTextInputFocused() => null,
-            PhysicalKey.Space => ShortcutAction.StartPause,
-            PhysicalKey.L => ShortcutAction.Lap,
-            PhysicalKey.R => ShortcutAction.Reset,
-            _ => null,
-        };
+        var action = ShortcutKeys.Resolve(e.Key, e.PhysicalKey, e.KeyModifiers, IsTextInputFocused());
         if (action is { } a && vm.HandleShortcut(a))
         {
             e.Handled = true;
@@ -146,25 +138,9 @@ public partial class MainWindow : Window
         }
     }
 
-    /// <summary>
-    /// 中文輸入法（如注音）啟用時，字母與空白鍵的 Key 會是 ImeProcessed，
-    /// 因此以實體按鍵位置判斷；沒有實體鍵資訊時才退回 Key。
-    /// </summary>
-    private static PhysicalKey ShortcutKey(KeyEventArgs e) => e.PhysicalKey != PhysicalKey.None
-        ? e.PhysicalKey
-        : e.Key switch
-        {
-            Key.Space => PhysicalKey.Space,
-            Key.L => PhysicalKey.L,
-            Key.R => PhysicalKey.R,
-            Key.F11 => PhysicalKey.F11,
-            Key.Escape => PhysicalKey.Escape,
-            _ => PhysicalKey.None,
-        };
-
     private void OnPreviewKeyUp(object? sender, KeyEventArgs e)
     {
-        if (ShortcutKey(e) == PhysicalKey.Space && spaceHandled)
+        if (spaceHandled && (e.PhysicalKey == PhysicalKey.Space || e.Key == Key.Space))
         {
             spaceHandled = false;
             e.Handled = true;
