@@ -11,6 +11,8 @@ public enum ShortcutAction
     StartPause,
     Lap,
     Reset,
+    ToggleFullScreen,
+    ExitFullScreen,
 }
 
 public sealed partial class MainWindowViewModel : ObservableObject
@@ -41,7 +43,30 @@ public sealed partial class MainWindowViewModel : ObservableObject
     public RecordsViewModel Records { get; }
 
     [ObservableProperty]
+    [NotifyPropertyChangedFor(nameof(CanFullScreen))]
     public partial int SelectedTab { get; set; }
+
+    /// <summary>
+    /// 全螢幕（只留進度環、時間與控制鈕）。視窗依此切換 WindowState，View 依此隱藏其他區塊。
+    /// 不寫入設定：下次啟動一律回到一般版面。
+    /// </summary>
+    [ObservableProperty]
+    public partial bool IsFullScreen { get; set; }
+
+    /// <summary>目前分頁是否支援全螢幕。</summary>
+    public bool CanFullScreen => SupportsFullScreen(SelectedTab);
+
+    /// <summary>支援全螢幕的分頁；碼表之後要支援時加在這裡，並在 StopwatchView 套用相同的 class。</summary>
+    private static bool SupportsFullScreen(int tab) => tab == CountdownTab;
+
+    // 切到不支援全螢幕的分頁時一併離開，避免其他分頁停在隱藏版面。
+    partial void OnSelectedTabChanged(int value)
+    {
+        if (!SupportsFullScreen(value)) IsFullScreen = false;
+    }
+
+    [RelayCommand]
+    private void ToggleFullScreen() => IsFullScreen = !IsFullScreen && CanFullScreen;
 
     [ObservableProperty]
     [NotifyPropertyChangedFor(nameof(HasNotice))]
@@ -58,6 +83,18 @@ public sealed partial class MainWindowViewModel : ObservableObject
     /// <summary>處理快捷鍵；回傳 true 表示已處理。</summary>
     public bool HandleShortcut(ShortcutAction action)
     {
+        switch (action)
+        {
+            case ShortcutAction.ToggleFullScreen:
+                if (!IsFullScreen && !CanFullScreen) return false;
+                ToggleFullScreen();
+                return true;
+            case ShortcutAction.ExitFullScreen:
+                if (!IsFullScreen) return false;
+                IsFullScreen = false;
+                return true;
+        }
+
         switch (SelectedTab, action)
         {
             case (StopwatchTab, ShortcutAction.StartPause):

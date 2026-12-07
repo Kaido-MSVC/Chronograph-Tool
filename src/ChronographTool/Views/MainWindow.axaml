@@ -11,12 +11,16 @@
         Background="Transparent"
         TransparencyLevelHint="Mica"
         ExtendClientAreaToDecorationsHint="True"
-        WindowDecorationsTheme="{StaticResource MainWindowDecorations}">
+        WindowDecorationsTheme="{StaticResource MainWindowDecorations}"
+        Classes.fullscreen="{Binding IsFullScreen}">
   <!-- Windows 11 使用 Mica 背景並把內容延伸到標題列；不支援時自動退回 Fluent 的實色底（TransparencyBackgroundFallback）。 -->
+  <!-- 全螢幕時視窗帶 fullscreen class；各分頁用 App.axaml 的 tabContent／ringBox／hideInFullScreen 調整版面。
+       系統標題列按鈕改由 Avalonia 在游標移到螢幕頂端時浮出。 -->
 
   <DockPanel>
     <!-- 自訂標題列：只放圖示與名稱，不接受滑鼠，整列仍可拖曳視窗。高度跟隨系統標題列。 -->
     <Grid DockPanel.Dock="Top" ColumnDefinitions="Auto,*" IsHitTestVisible="False" MinHeight="32"
+          IsVisible="{Binding !IsFullScreen}"
           Height="{Binding $parent[Window].WindowDecorationMargin.Top}">
       <Viewbox Width="16" Height="16" Margin="16,0,10,0" VerticalAlignment="Center">
         <Canvas Width="24" Height="24">
@@ -43,7 +47,8 @@
     </Border>
 
     <Grid>
-      <TabControl Theme="{StaticResource SegmentedTabControl}" SelectedIndex="{Binding SelectedTab}">
+      <TabControl Theme="{StaticResource SegmentedTabControl}" SelectedIndex="{Binding SelectedTab}"
+                  Classes.immersive="{Binding IsFullScreen}">
         <TabItem Header="碼表">
           <views:StopwatchView DataContext="{Binding Stopwatch}" />
         </TabItem>
@@ -56,7 +61,7 @@
       </TabControl>
 
       <!-- 「關於」：與分頁列同一列，靠右的低調文字按鈕。 -->
-      <Button Classes="subtle" Content="關於" Click="OnAboutClick"
+      <Button Classes="subtle" Content="關於" Click="OnAboutClick" IsVisible="{Binding !IsFullScreen}"
               HorizontalAlignment="Right" VerticalAlignment="Top" Margin="0,8,16,0"
               ToolTip.Tip="版本、著作權與授權資訊" />
     </Grid>

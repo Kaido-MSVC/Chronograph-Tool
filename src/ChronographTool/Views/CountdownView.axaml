@@ -5,9 +5,9 @@
              x:Class="ChronographTool.Views.CountdownView"
              x:DataType="vm:CountdownViewModel">
 
-  <Grid RowDefinitions="Auto,*,Auto,Auto,Auto" Margin="24,4,24,16" MaxWidth="760">
+  <Grid Classes="tabContent" RowDefinitions="Auto,*,Auto,Auto,Auto" Margin="24,4,24,16">
     <!-- 時間設定：開始後鎖定，重置後才能修改。 -->
-    <Border Classes="panel" Padding="16,12" IsEnabled="{Binding CanEditDuration}">
+    <Border Classes="panel hideInFullScreen" Padding="16,12" IsEnabled="{Binding CanEditDuration}">
       <StackPanel Spacing="10">
         <WrapPanel Orientation="Horizontal">
           <TextBlock Classes="section" Text="設定時間" VerticalAlignment="Center" Margin="0,0,16,0" />
@@ -40,8 +40,8 @@
       </StackPanel>
     </Border>
 
-    <!-- 進度環：顯示剩餘比例；時間到轉紅。 -->
-    <Viewbox Grid.Row="1" MaxHeight="300" MinHeight="140" Stretch="Uniform" Margin="0,14,0,0">
+    <!-- 進度環：顯示剩餘比例；時間到轉紅。全螢幕時隨視窗等比放大。 -->
+    <Viewbox Grid.Row="1" Classes="ringBox" MinHeight="140" Stretch="Uniform" Margin="0,14,0,0">
       <Panel Width="300" Height="300" Classes.running="{Binding IsRunning}" Classes.timeup="{Binding IsTimeUp}">
         <Ellipse Classes="ringTrack" Margin="6" />
         <Arc Classes="ringValue" Margin="6" SweepAngle="{Binding Progress, Converter={x:Static views:RingAngles.Remaining}}" />
@@ -53,6 +53,18 @@
         </StackPanel>
       </Panel>
     </Viewbox>
+
+    <!-- 全螢幕切換：疊在進度環那一列的右上角，不佔版面。 -->
+    <Button Grid.Row="1" Classes="subtle fullScreenToggle" HorizontalAlignment="Right" VerticalAlignment="Top"
+            Margin="0,14,0,0"
+            Command="{Binding $parent[Window].((vm:MainWindowViewModel)DataContext).ToggleFullScreenCommand}">
+      <Panel>
+        <Path Classes="enterIcon"
+              Data="M1.5,5.5 V1.5 H5.5 M10.5,1.5 H14.5 V5.5 M14.5,10.5 V14.5 H10.5 M5.5,14.5 H1.5 V10.5" />
+        <Path Classes="exitIcon"
+              Data="M5.5,1.5 V5.5 H1.5 M10.5,1.5 V5.5 H14.5 M14.5,10.5 H10.5 V14.5 M1.5,10.5 H5.5 V14.5" />
+      </Panel>
+    </Button>
 
     <!-- 時間到提示 -->
     <Border Grid.Row="2" IsVisible="{Binding IsTimeUp}" Background="{DynamicResource TimeUpBrush}" CornerRadius="10"
@@ -69,13 +81,15 @@
       <Button Classes="secondary" Content="重置" Command="{Binding ResetCommand}" />
     </StackPanel>
 
-    <StackPanel Grid.Row="4" HorizontalAlignment="Center" Spacing="8" Margin="0,12,0,0">
+    <StackPanel Grid.Row="4" Classes="hideInFullScreen" HorizontalAlignment="Center" Spacing="8" Margin="0,12,0,0">
       <CheckBox Content="時間到時播放提示音" IsChecked="{Binding SoundEnabled}" HorizontalAlignment="Center" />
       <StackPanel Classes="hints" Orientation="Horizontal" HorizontalAlignment="Center" Spacing="6">
         <Border Classes="kbd"><TextBlock Text="空白鍵" /></Border>
         <TextBlock Text="開始／暫停" Margin="0,0,8,0" />
         <Border Classes="kbd"><TextBlock Text="R" /></Border>
-        <TextBlock Text="重置　·　時間到或中途重置都會自動存成紀錄" />
+        <TextBlock Text="重置" Margin="0,0,8,0" />
+        <Border Classes="kbd"><TextBlock Text="F11" /></Border>
+        <TextBlock Text="全螢幕　·　時間到或中途重置都會自動存成紀錄" />
       </StackPanel>
     </StackPanel>
   </Grid>

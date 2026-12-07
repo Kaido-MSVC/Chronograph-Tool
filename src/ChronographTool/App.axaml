@@ -114,7 +114,7 @@
         <Setter Property="Template">
           <ControlTemplate>
             <DockPanel Background="{TemplateBinding Background}">
-              <Border DockPanel.Dock="Top" HorizontalAlignment="Left" Margin="16,6,16,6" Padding="3"
+              <Border Name="TabStrip" DockPanel.Dock="Top" HorizontalAlignment="Left" Margin="16,6,16,6" Padding="3"
                       CornerRadius="9" Background="{DynamicResource SubtleFillBrush}">
                 <ItemsPresenter Name="PART_ItemsPresenter" ItemsPanel="{TemplateBinding ItemsPanel}" />
               </Border>
@@ -132,6 +132,11 @@
             </DockPanel>
           </ControlTemplate>
         </Setter>
+
+        <!-- 全螢幕：隱藏分頁列，只留目前分頁的內容。 -->
+        <Style Selector="^.immersive /template/ Border#TabStrip">
+          <Setter Property="IsVisible" Value="False" />
+        </Style>
       </ControlTheme>
 
       <!-- 主視窗自己畫了標題列（圖示＋名稱），因此隱藏 Avalonia 內建裝飾的標題文字與全螢幕按鈕，
@@ -260,6 +265,59 @@
     </Style>
     <Style Selector="Panel.timeup TextBlock.ringTime">
       <Setter Property="Foreground" Value="{DynamicResource SlowestBrush}" />
+    </Style>
+
+    <!-- 全螢幕版面（主視窗全螢幕時帶 fullscreen class）。分頁內容套用這些 class 即可共用：
+         tabContent＝分頁的根 Grid，ringBox＝包住進度環的 Viewbox，hideInFullScreen＝全螢幕時隱藏的區塊。
+         MaxWidth／MaxHeight 由這裡設定而非寫在元素上，否則樣式蓋不過本機值。 -->
+    <Style Selector="Grid.tabContent">
+      <Setter Property="MaxWidth" Value="760" />
+    </Style>
+    <Style Selector="Viewbox.ringBox">
+      <Setter Property="MaxHeight" Value="300" />
+    </Style>
+    <Style Selector=":is(Window).fullscreen Grid.tabContent">
+      <Setter Property="MaxWidth" Value="Infinity" />
+    </Style>
+    <Style Selector=":is(Window).fullscreen Viewbox.ringBox">
+      <Setter Property="MaxHeight" Value="Infinity" />
+    </Style>
+    <Style Selector=":is(Window).fullscreen :is(Control).hideInFullScreen">
+      <Setter Property="IsVisible" Value="False" />
+    </Style>
+    <Style Selector=":is(Window).fullscreen Button.primary, :is(Window).fullscreen Button.secondary">
+      <Setter Property="Height" Value="48" />
+      <Setter Property="CornerRadius" Value="24" />
+      <Setter Property="FontSize" Value="17" />
+    </Style>
+
+    <!-- 全螢幕切換鈕：與「關於」同為低調的圖示按鈕，圖示與提示文字隨狀態切換。 -->
+    <Style Selector="Button.fullScreenToggle">
+      <Setter Property="Padding" Value="8" />
+      <Setter Property="CornerRadius" Value="6" />
+      <Setter Property="ToolTip.Tip" Value="全螢幕（F11）" />
+      <Setter Property="AutomationProperties.Name" Value="全螢幕" />
+    </Style>
+    <Style Selector="Button.fullScreenToggle Path">
+      <Setter Property="Width" Value="16" />
+      <Setter Property="Height" Value="16" />
+      <Setter Property="Stroke" Value="{DynamicResource MutedTextBrush}" />
+      <Setter Property="StrokeThickness" Value="1.5" />
+      <Setter Property="StrokeLineCap" Value="Round" />
+      <Setter Property="StrokeJoin" Value="Round" />
+    </Style>
+    <Style Selector="Button.fullScreenToggle Path.exitIcon">
+      <Setter Property="IsVisible" Value="False" />
+    </Style>
+    <Style Selector=":is(Window).fullscreen Button.fullScreenToggle">
+      <Setter Property="ToolTip.Tip" Value="離開全螢幕（Esc 或 F11）" />
+      <Setter Property="AutomationProperties.Name" Value="離開全螢幕" />
+    </Style>
+    <Style Selector=":is(Window).fullscreen Button.fullScreenToggle Path.enterIcon">
+      <Setter Property="IsVisible" Value="False" />
+    </Style>
+    <Style Selector=":is(Window).fullscreen Button.fullScreenToggle Path.exitIcon">
+      <Setter Property="IsVisible" Value="True" />
     </Style>
 
     <!-- 最快／最慢標籤：淡色底＋同色文字與外框，深淺色主題都維持足夠對比。 -->
