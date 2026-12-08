@@ -90,6 +90,20 @@
       <SolidColorBrush x:Key="TextControlBackgroundPointerOver" Color="#80F9F9F9" />
       <SolidColorBrush x:Key="TextControlBorderBrush" Color="#29000000" />
       <SolidColorBrush x:Key="TextControlBorderBrushPointerOver" Color="#29000000" />
+      <!-- 停用狀態（例如計時中鎖住的時間設定）：Fluent 2 的 disabled token，取代內建的灰色色塊。 -->
+      <SolidColorBrush x:Key="TextControlBackgroundDisabled" Color="#4DF9F9F9" />
+      <SolidColorBrush x:Key="TextControlBorderBrushDisabled" Color="#0F000000" />
+      <SolidColorBrush x:Key="TextControlForegroundDisabled" Color="#5C000000" />
+      <SolidColorBrush x:Key="TextControlPlaceholderForegroundDisabled" Color="#5C000000" />
+      <SolidColorBrush x:Key="ComboBoxBackgroundDisabled" Color="#4DF9F9F9" />
+      <SolidColorBrush x:Key="ComboBoxBorderBrushDisabled" Color="#0F000000" />
+      <SolidColorBrush x:Key="ComboBoxForegroundDisabled" Color="#5C000000" />
+      <SolidColorBrush x:Key="ComboBoxDropDownGlyphForegroundDisabled" Color="#5C000000" />
+      <SolidColorBrush x:Key="CalendarDatePickerBackgroundDisabled" Color="#4DF9F9F9" />
+      <SolidColorBrush x:Key="CalendarDatePickerBorderBrushDisabled" Color="#0F000000" />
+      <SolidColorBrush x:Key="CalendarDatePickerForegroundDisabled" Color="#5C000000" />
+      <SolidColorBrush x:Key="CalendarDatePickerTextForegroundDisabled" Color="#5C000000" />
+      <SolidColorBrush x:Key="CalendarDatePickerCalendarGlyphForegroundDisabled" Color="#5C000000" />
       <!-- NumericUpDown 的上下鈕（RepeatButton）：停用時（已到最小／最大值）不顯示色塊，只讓箭頭變淡。 -->
       <SolidColorBrush x:Key="RepeatButtonBackgroundDisabled" Color="Transparent" />
       <SolidColorBrush x:Key="RepeatButtonBorderBrushDisabled" Color="Transparent" />
@@ -178,6 +192,19 @@
       <SolidColorBrush x:Key="TextControlBackgroundPointerOver" Color="#15FFFFFF" />
       <SolidColorBrush x:Key="TextControlBorderBrush" Color="#18FFFFFF" />
       <SolidColorBrush x:Key="TextControlBorderBrushPointerOver" Color="#18FFFFFF" />
+      <SolidColorBrush x:Key="TextControlBackgroundDisabled" Color="#0BFFFFFF" />
+      <SolidColorBrush x:Key="TextControlBorderBrushDisabled" Color="#12FFFFFF" />
+      <SolidColorBrush x:Key="TextControlForegroundDisabled" Color="#5DFFFFFF" />
+      <SolidColorBrush x:Key="TextControlPlaceholderForegroundDisabled" Color="#5DFFFFFF" />
+      <SolidColorBrush x:Key="ComboBoxBackgroundDisabled" Color="#0BFFFFFF" />
+      <SolidColorBrush x:Key="ComboBoxBorderBrushDisabled" Color="#12FFFFFF" />
+      <SolidColorBrush x:Key="ComboBoxForegroundDisabled" Color="#5DFFFFFF" />
+      <SolidColorBrush x:Key="ComboBoxDropDownGlyphForegroundDisabled" Color="#5DFFFFFF" />
+      <SolidColorBrush x:Key="CalendarDatePickerBackgroundDisabled" Color="#0BFFFFFF" />
+      <SolidColorBrush x:Key="CalendarDatePickerBorderBrushDisabled" Color="#12FFFFFF" />
+      <SolidColorBrush x:Key="CalendarDatePickerForegroundDisabled" Color="#5DFFFFFF" />
+      <SolidColorBrush x:Key="CalendarDatePickerTextForegroundDisabled" Color="#5DFFFFFF" />
+      <SolidColorBrush x:Key="CalendarDatePickerCalendarGlyphForegroundDisabled" Color="#5DFFFFFF" />
       <SolidColorBrush x:Key="RepeatButtonBackgroundDisabled" Color="Transparent" />
       <SolidColorBrush x:Key="RepeatButtonBorderBrushDisabled" Color="Transparent" />
       <SolidColorBrush x:Key="RepeatButtonForegroundDisabled" Color="#5DFFFFFF" />

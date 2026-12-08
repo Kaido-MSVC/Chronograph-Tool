@@ -109,7 +109,7 @@ dotnet publish src/ChronographTool -c Release -r win-x64 --self-contained false 
 
 本專案以 [MIT 授權](LICENSE) 釋出，Copyright (c) 2026 Kaido-MSVC。
 
-發行版包含的第三方元件（Avalonia、CommunityToolkit.Mvvm、SkiaSharp／Skia、HarfBuzzSharp／HarfBuzz、ANGLE、MicroCom.Runtime、Tmds.DBus.Protocol）依各自的授權提供，清單、著作權聲明與授權全文見 [THIRD-PARTY-NOTICES.txt](THIRD-PARTY-NOTICES.txt)。更新套件版本時，要依 `packages.lock.json` 重新核對這份清單。
+發行版包含的第三方元件（Avalonia、CommunityToolkit.Mvvm、SkiaSharp／Skia、HarfBuzzSharp／HarfBuzz、ANGLE、MicroCom.Runtime、Tmds.DBus.Protocol，以及內嵌在程式中的 Fluent System Icons 圖示）依各自的授權提供，清單、著作權聲明與授權全文見 [THIRD-PARTY-NOTICES.txt](THIRD-PARTY-NOTICES.txt)。更新套件版本時，要依 `packages.lock.json` 重新核對這份清單。
 
 ## 圖示
 

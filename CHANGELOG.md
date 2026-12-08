@@ -2,7 +2,7 @@
 
 本檔記錄各版本的使用者可見變更，格式參考 [Keep a Changelog](https://keepachangelog.com/zh-TW/1.1.0/)，版本號採用 [語意化版本](https://semver.org/lang/zh-TW/)。
 
-## [未發行]
+## [1.4.0] - 2026-12-09
 
 ### 新增
 
@@ -50,6 +50,7 @@
 - 存檔失敗時保留資料並重試，CSV 匯出防公式注入。
 - MIT 授權、第三方授權聲明與「關於」對話方塊。
 
+[1.4.0]: https://github.com/Kaido-MSVC/Chronograph-Tool/compare/v1.3.0...v1.4.0
 [1.3.0]: https://github.com/Kaido-MSVC/Chronograph-Tool/compare/v1.2.0...v1.3.0
 [1.2.0]: https://github.com/Kaido-MSVC/Chronograph-Tool/compare/v1.1.0...v1.2.0
 [1.1.0]: https://github.com/Kaido-MSVC/Chronograph-Tool/compare/v1.0.0...v1.1.0
