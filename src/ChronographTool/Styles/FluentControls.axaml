@@ -1,0 +1,515 @@
+<!--
+  Fluent 2 元件樣式：字級、Card、按鈕、頁籤（top Pivot）、進度環、badge、清單卡片列、InfoBar、空狀態。
+  只引用 FluentTokens.axaml 的資源 key，不寫死色碼。
+-->
+<Styles xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <Styles.Resources>
+    <ResourceDictionary>
+      <!-- FluentTheme 的控制項字型改用 Segoe UI Variable Text。 -->
+      <FontFamily x:Key="ContentControlThemeFontFamily">Segoe UI Variable Text, Segoe UI</FontFamily>
+
+      <!-- PathIcon：圖示路徑以 Fluent System Icons 的 20×20 畫布為準縮放，各圖示的留白與比例才一致
+           （內建樣板會把路徑外框撐滿，造成大小不一）。 -->
+      <ControlTheme x:Key="{x:Type PathIcon}" TargetType="PathIcon">
+        <Setter Property="Width" Value="16" />
+        <Setter Property="Height" Value="16" />
+        <Setter Property="Foreground" Value="{DynamicResource TextPrimaryBrush}" />
+        <Setter Property="Template">
+          <ControlTemplate>
+            <Viewbox Stretch="Uniform">
+              <Canvas Width="20" Height="20">
+                <Path Fill="{TemplateBinding Foreground}" Data="{TemplateBinding Data}" />
+              </Canvas>
+            </Viewbox>
+          </ControlTemplate>
+        </Setter>
+      </ControlTheme>
+
+      <!-- 頁籤項目：top Pivot 風格。未選取用次要文字色，選取用主要文字色；底部指示線由 PivotTabControl 繪製。 -->
+      <ControlTheme x:Key="PivotTabItem" TargetType="TabItem">
+        <Setter Property="FontFamily" Value="{DynamicResource TextFont}" />
+        <Setter Property="FontSize" Value="{DynamicResource BodyFontSize}" />
+        <Setter Property="Padding" Value="12,0" />
+        <Setter Property="Height" Value="40" />
+        <Setter Property="MinHeight" Value="0" />
+        <Setter Property="CornerRadius" Value="{DynamicResource RadiusControl}" />
+        <Setter Property="Background" Value="Transparent" />
+        <Setter Property="Foreground" Value="{DynamicResource TextSecondaryBrush}" />
+        <Setter Property="Template">
+          <ControlTemplate>
+            <Border Name="PART_LayoutRoot" Background="Transparent" Padding="0,4">
+              <Border Name="PART_Hover" Background="{TemplateBinding Background}"
+                      CornerRadius="{TemplateBinding CornerRadius}" Padding="{TemplateBinding Padding}">
+                <Border.Transitions>
+                  <Transitions>
+                    <BrushTransition Property="Background" Duration="{StaticResource DurationFast}" />
+                  </Transitions>
+                </Border.Transitions>
+                <ContentPresenter Name="PART_ContentPresenter"
+                                  HorizontalAlignment="Center" VerticalAlignment="Center"
+                                  Content="{TemplateBinding Header}"
+                                  ContentTemplate="{TemplateBinding HeaderTemplate}"
+                                  RecognizesAccessKey="True" />
+              </Border>
+            </Border>
+          </ControlTemplate>
+        </Setter>
+
+        <Style Selector="^:pointerover">
+          <Setter Property="Background" Value="{DynamicResource SubtleFillSecondaryBrush}" />
+          <Setter Property="Foreground" Value="{DynamicResource TextPrimaryBrush}" />
+        </Style>
+        <Style Selector="^:pressed">
+          <Setter Property="Background" Value="{DynamicResource SubtleFillTertiaryBrush}" />
+        </Style>
+        <Style Selector="^:selected">
+          <Setter Property="Foreground" Value="{DynamicResource TextPrimaryBrush}" />
+        </Style>
+      </ControlTheme>
+
+      <!-- 頁籤列：左對齊的 top Pivot；選取項目下方的 accent 指示線（PART_Indicator）切換時滑動。 -->
+      <ControlTheme x:Key="PivotTabControl" TargetType="TabControl">
+        <Setter Property="Padding" Value="0" />
+        <Setter Property="Background" Value="Transparent" />
+        <Setter Property="ItemContainerTheme" Value="{StaticResource PivotTabItem}" />
+        <Setter Property="ItemsPanel">
+          <ItemsPanelTemplate>
+            <StackPanel Orientation="Horizontal" Spacing="4" />
+          </ItemsPanelTemplate>
+        </Setter>
+        <Setter Property="PageTransition">
+          <CrossFade Duration="0:0:0.15" />
+        </Setter>
+        <Setter Property="Template">
+          <ControlTemplate>
+            <DockPanel Background="{TemplateBinding Background}">
+              <Panel Name="TabStrip" DockPanel.Dock="Top" HorizontalAlignment="Left" Margin="12,0,12,4">
+                <ItemsPresenter Name="PART_ItemsPresenter" ItemsPanel="{TemplateBinding ItemsPanel}" />
+                <Border Name="PART_Indicator" Width="16" Height="3" CornerRadius="1.5"
+                        HorizontalAlignment="Left" VerticalAlignment="Bottom" Margin="0,0,0,4"
+                        IsHitTestVisible="False" Background="{DynamicResource AccentFillBrush}" />
+              </Panel>
+              <Panel ClipToBounds="True">
+                <ContentPresenter Name="PART_SelectedContentHost2"
+                                  Margin="{TemplateBinding Padding}"
+                                  HorizontalContentAlignment="{TemplateBinding HorizontalContentAlignment}"
+                                  VerticalContentAlignment="{TemplateBinding VerticalContentAlignment}"
+                                  IsVisible="False" />
+                <ContentPresenter Name="PART_SelectedContentHost"
+                                  Margin="{TemplateBinding Padding}"
+                                  HorizontalContentAlignment="{TemplateBinding HorizontalContentAlignment}"
+                                  VerticalContentAlignment="{TemplateBinding VerticalContentAlignment}" />
+              </Panel>
+            </DockPanel>
+          </ControlTemplate>
+        </Setter>
+
+        <!-- 全螢幕：隱藏分頁列，只留目前分頁的內容。 -->
+        <Style Selector="^.immersive /template/ Panel#TabStrip">
+          <Setter Property="IsVisible" Value="False" />
+        </Style>
+      </ControlTheme>
+    </ResourceDictionary>
+  </Styles.Resources>
+
+  <!-- ===== 字型與字級 ===== -->
+  <Style Selector=":is(Window)">
+    <Setter Property="FontFamily" Value="{DynamicResource TextFont}" />
+    <Setter Property="FontSize" Value="{DynamicResource BodyFontSize}" />
+  </Style>
+  <Style Selector="TextBlock.caption">
+    <Setter Property="FontSize" Value="{DynamicResource CaptionFontSize}" />
+    <Setter Property="LineHeight" Value="{DynamicResource CaptionLineHeight}" />
+  </Style>
+  <Style Selector="TextBlock.body">
+    <Setter Property="FontSize" Value="{DynamicResource BodyFontSize}" />
+    <Setter Property="LineHeight" Value="{DynamicResource BodyLineHeight}" />
+  </Style>
+  <Style Selector="TextBlock.bodyStrong">
+    <Setter Property="FontSize" Value="{DynamicResource BodyFontSize}" />
+    <Setter Property="FontWeight" Value="SemiBold" />
+  </Style>
+  <Style Selector="TextBlock.subtitle">
+    <Setter Property="FontFamily" Value="{DynamicResource DisplayFont}" />
+    <Setter Property="FontSize" Value="{DynamicResource SubtitleFontSize}" />
+    <Setter Property="LineHeight" Value="{DynamicResource SubtitleLineHeight}" />
+    <Setter Property="FontWeight" Value="SemiBold" />
+  </Style>
+  <Style Selector="TextBlock.title">
+    <Setter Property="FontFamily" Value="{DynamicResource DisplayFont}" />
+    <Setter Property="FontSize" Value="{DynamicResource TitleFontSize}" />
+    <Setter Property="LineHeight" Value="{DynamicResource TitleLineHeight}" />
+    <Setter Property="FontWeight" Value="SemiBold" />
+  </Style>
+  <Style Selector="TextBlock.secondary">
+    <Setter Property="Foreground" Value="{DynamicResource TextSecondaryBrush}" />
+  </Style>
+  <Style Selector="TextBlock.tertiary">
+    <Setter Property="Foreground" Value="{DynamicResource TextTertiaryBrush}" />
+  </Style>
+  <!-- 數字：tabular numbers，計時中每位數寬度固定，不會左右跳動。 -->
+  <Style Selector="TextBlock.digits">
+    <Setter Property="FontFeatures" Value="+tnum" />
+  </Style>
+  <Style Selector="TextBlock.ringTime">
+    <Setter Property="FontFamily" Value="{DynamicResource DisplayFont}" />
+    <Setter Property="FontSize" Value="{DynamicResource RingDigitsFontSize}" />
+    <Setter Property="FontWeight" Value="Light" />
+    <Setter Property="HorizontalAlignment" Value="Center" />
+  </Style>
+  <Style Selector="TextBlock.ringFraction">
+    <Setter Property="FontFamily" Value="{DynamicResource DisplayFont}" />
+    <Setter Property="FontSize" Value="{DynamicResource RingFractionFontSize}" />
+    <Setter Property="Foreground" Value="{DynamicResource TextSecondaryBrush}" />
+    <Setter Property="HorizontalAlignment" Value="Center" />
+  </Style>
+  <!-- 區段標題（Body Strong，次要文字色）。 -->
+  <Style Selector="TextBlock.section">
+    <Setter Property="FontSize" Value="{DynamicResource BodyFontSize}" />
+    <Setter Property="FontWeight" Value="SemiBold" />
+    <Setter Property="Foreground" Value="{DynamicResource TextPrimaryBrush}" />
+  </Style>
+
+  <!-- ===== 層次 ===== -->
+  <Style Selector="Border.card">
+    <Setter Property="Background" Value="{DynamicResource CardFillBrush}" />
+    <Setter Property="BorderBrush" Value="{DynamicResource CardStrokeBrush}" />
+    <Setter Property="BorderThickness" Value="1" />
+    <Setter Property="CornerRadius" Value="{DynamicResource RadiusCard}" />
+  </Style>
+  <Style Selector="Border.divider">
+    <Setter Property="Height" Value="1" />
+    <Setter Property="Background" Value="{DynamicResource DividerStrokeBrush}" />
+  </Style>
+
+  <!-- ===== 按鈕 ===== -->
+  <Style Selector="Button /template/ ContentPresenter#PART_ContentPresenter">
+    <Setter Property="Transitions">
+      <Transitions>
+        <BrushTransition Property="Background" Duration="{StaticResource DurationFast}" />
+      </Transitions>
+    </Setter>
+  </Style>
+  <!-- 破壞性動作（全部清除）：只把圖示染成危險色提醒，按鈕本身維持 Standard。
+       放在停用樣式之前，停用時才會被下面的停用色蓋過（Avalonia 沒有 :enabled 偽類）。 -->
+  <Style Selector="Button PathIcon.danger">
+    <Setter Property="Foreground" Value="{DynamicResource DangerForegroundBrush}" />
+  </Style>
+  <!-- 停用時圖示跟著文字一起變淡。 -->
+  <Style Selector="Button:disabled PathIcon">
+    <Setter Property="Foreground" Value="{DynamicResource TextDisabledBrush}" />
+  </Style>
+  <Style Selector="Button.accent PathIcon">
+    <Setter Property="Foreground" Value="{DynamicResource TextOnAccentBrush}" />
+  </Style>
+  <Style Selector="Button.accent:disabled PathIcon">
+    <Setter Property="Foreground" Value="{DynamicResource TextOnAccentDisabledBrush}" />
+  </Style>
+
+  <!-- 主要動作列的按鈕（開始／暫停、計次、重置）：較高、圖示＋文字。 -->
+  <Style Selector="Button.action">
+    <Setter Property="MinWidth" Value="120" />
+    <Setter Property="Height" Value="40" />
+    <Setter Property="Padding" Value="16,0" />
+    <Setter Property="HorizontalContentAlignment" Value="Center" />
+    <Setter Property="VerticalContentAlignment" Value="Center" />
+  </Style>
+  <Style Selector="Button.action.accent">
+    <Setter Property="MinWidth" Value="136" />
+  </Style>
+  <Style Selector=":is(Window).fullscreen Button.action">
+    <Setter Property="Height" Value="48" />
+    <Setter Property="FontSize" Value="16" />
+  </Style>
+  <!-- 按鈕內容：圖示＋文字。 -->
+  <Style Selector="StackPanel.iconLabel">
+    <Setter Property="Orientation" Value="Horizontal" />
+    <Setter Property="Spacing" Value="8" />
+    <Setter Property="VerticalAlignment" Value="Center" />
+  </Style>
+  <Style Selector="StackPanel.iconLabel > TextBlock">
+    <Setter Property="VerticalAlignment" Value="Center" />
+  </Style>
+
+  <!-- 開始／暫停鈕：兩個圖示疊在一起，依狀態交叉淡入淡出。 -->
+  <Style Selector="Panel.playPause PathIcon">
+    <Setter Property="Transitions">
+      <Transitions>
+        <DoubleTransition Property="Opacity" Duration="{StaticResource DurationFast}" Easing="{StaticResource EaseDecelerate}" />
+      </Transitions>
+    </Setter>
+  </Style>
+  <Style Selector="Panel.playPause PathIcon.pause">
+    <Setter Property="Opacity" Value="0" />
+  </Style>
+  <Style Selector="Panel.playPause.running PathIcon.play">
+    <Setter Property="Opacity" Value="0" />
+  </Style>
+  <Style Selector="Panel.playPause.running PathIcon.pause">
+    <Setter Property="Opacity" Value="1" />
+  </Style>
+
+  <!-- Subtle 按鈕：平時無底色與外框，滑鼠移上才顯示淡底色。 -->
+  <Style Selector="Button.subtle">
+    <Setter Property="Background" Value="Transparent" />
+    <Setter Property="BorderThickness" Value="0" />
+    <Setter Property="Padding" Value="8" />
+    <Setter Property="Foreground" Value="{DynamicResource TextSecondaryBrush}" />
+  </Style>
+  <Style Selector="Button.subtle PathIcon">
+    <Setter Property="Foreground" Value="{DynamicResource TextSecondaryBrush}" />
+  </Style>
+  <Style Selector="Button.subtle:pointerover /template/ ContentPresenter#PART_ContentPresenter">
+    <Setter Property="Background" Value="{DynamicResource SubtleFillSecondaryBrush}" />
+    <Setter Property="Foreground" Value="{DynamicResource TextPrimaryBrush}" />
+  </Style>
+  <Style Selector="Button.subtle:pressed /template/ ContentPresenter#PART_ContentPresenter">
+    <Setter Property="Background" Value="{DynamicResource SubtleFillTertiaryBrush}" />
+    <Setter Property="Foreground" Value="{DynamicResource TextSecondaryBrush}" />
+  </Style>
+
+  <!-- 預設時間等小膠囊按鈕。 -->
+  <Style Selector="Button.chip">
+    <Setter Property="CornerRadius" Value="{DynamicResource RadiusCircular}" />
+    <Setter Property="Padding" Value="12,4" />
+    <Setter Property="MinWidth" Value="56" />
+    <Setter Property="HorizontalContentAlignment" Value="Center" />
+  </Style>
+
+  <!-- 全螢幕切換鈕：圖示隨狀態切換，提示文字附快捷鍵。 -->
+  <Style Selector="Button.fullScreenToggle">
+    <Setter Property="ToolTip.Tip" Value="全螢幕（F11 或 F）" />
+    <Setter Property="AutomationProperties.Name" Value="全螢幕" />
+  </Style>
+  <Style Selector="Button.fullScreenToggle PathIcon.exitIcon">
+    <Setter Property="IsVisible" Value="False" />
+  </Style>
+  <Style Selector=":is(Window).fullscreen Button.fullScreenToggle">
+    <Setter Property="ToolTip.Tip" Value="離開全螢幕（Esc、F11 或 F）" />
+    <Setter Property="AutomationProperties.Name" Value="離開全螢幕" />
+  </Style>
+  <Style Selector=":is(Window).fullscreen Button.fullScreenToggle PathIcon.enterIcon">
+    <Setter Property="IsVisible" Value="False" />
+  </Style>
+  <Style Selector=":is(Window).fullscreen Button.fullScreenToggle PathIcon.exitIcon">
+    <Setter Property="IsVisible" Value="True" />
+  </Style>
+
+  <!-- ===== 進度環（Fluent 2 ProgressRing 外觀）：細軌道＋accent 弧線、圓頭端點 =====
+       未計時／暫停時弧線變淡，計時中全亮，時間到轉為危險色。 -->
+  <Style Selector="Ellipse.ringTrack">
+    <Setter Property="Stroke" Value="{DynamicResource RingTrackBrush}" />
+    <Setter Property="StrokeThickness" Value="6" />
+  </Style>
+  <Style Selector="Arc.ringValue">
+    <Setter Property="Stroke" Value="{DynamicResource RingAccentBrush}" />
+    <Setter Property="StrokeThickness" Value="6" />
+    <Setter Property="StrokeLineCap" Value="Round" />
+    <Setter Property="StartAngle" Value="-90" />
+    <Setter Property="Opacity" Value="0.5" />
+    <Setter Property="Transitions">
+      <Transitions>
+        <DoubleTransition Property="Opacity" Duration="{StaticResource DurationNormal}" Easing="{StaticResource EaseDecelerate}" />
+      </Transitions>
+    </Setter>
+  </Style>
+  <Style Selector="Panel.running Arc.ringValue">
+    <Setter Property="Opacity" Value="1" />
+  </Style>
+  <Style Selector="Panel.timeup Arc.ringValue">
+    <Setter Property="Opacity" Value="1" />
+    <Setter Property="Stroke" Value="{DynamicResource DangerForegroundBrush}" />
+  </Style>
+  <Style Selector="Panel.timeup TextBlock.ringTime">
+    <Setter Property="Foreground" Value="{DynamicResource DangerForegroundBrush}" />
+  </Style>
+  <!-- 圓環在 300×300 的座標內繪製；全螢幕改用 380×380 座標配 Display 字級（68），
+       兩者再由 Viewbox 等比縮放到實際大小。 -->
+  <Style Selector="Panel.ringPanel">
+    <Setter Property="Width" Value="300" />
+    <Setter Property="Height" Value="300" />
+  </Style>
+  <Style Selector=":is(Window).fullscreen Panel.ringPanel">
+    <Setter Property="Width" Value="380" />
+    <Setter Property="Height" Value="380" />
+  </Style>
+  <Style Selector=":is(Window).fullscreen TextBlock.ringTime">
+    <Setter Property="FontSize" Value="{DynamicResource DisplayFontSize}" />
+  </Style>
+  <Style Selector=":is(Window).fullscreen TextBlock.ringFraction">
+    <Setter Property="FontSize" Value="{DynamicResource TitleFontSize}" />
+  </Style>
+
+  <!-- ===== 全螢幕版面 =====
+       tabContent＝分頁的根 Grid，ringBox＝包住進度環的 Viewbox，hideInFullScreen＝全螢幕時隱藏的區塊。
+       MaxWidth／MaxHeight 由這裡設定而非寫在元素上，否則樣式蓋不過本機值。 -->
+  <Style Selector="Grid.tabContent">
+    <Setter Property="MaxWidth" Value="760" />
+  </Style>
+  <Style Selector="Viewbox.ringBox">
+    <Setter Property="MaxHeight" Value="300" />
+  </Style>
+  <Style Selector=":is(Window).fullscreen Grid.tabContent">
+    <Setter Property="MaxWidth" Value="Infinity" />
+  </Style>
+  <Style Selector=":is(Window).fullscreen Viewbox.ringBox">
+    <Setter Property="MaxHeight" Value="Infinity" />
+  </Style>
+  <Style Selector=":is(Window).fullscreen :is(Control).hideInFullScreen">
+    <Setter Property="IsVisible" Value="False" />
+  </Style>
+  <!-- 碼表的計次清單：全螢幕時仍保留，寬度維持一般版面的 760；快捷鍵提示隱藏後補上與按鈕的間距。 -->
+  <Style Selector="Border.lapCard">
+    <Setter Property="MaxWidth" Value="760" />
+  </Style>
+  <Style Selector=":is(Window).fullscreen Border.lapCard">
+    <Setter Property="Margin" Value="0,16,0,0" />
+  </Style>
+
+  <!-- ===== Badge（最快／最慢、中止）：淡色底＋同色文字，全圓角 ===== -->
+  <Style Selector="Border.badge">
+    <Setter Property="CornerRadius" Value="{DynamicResource RadiusCircular}" />
+    <Setter Property="Padding" Value="8,1" />
+    <Setter Property="VerticalAlignment" Value="Center" />
+  </Style>
+  <Style Selector="Border.badge > TextBlock">
+    <Setter Property="FontSize" Value="{DynamicResource CaptionFontSize}" />
+    <Setter Property="FontWeight" Value="SemiBold" />
+  </Style>
+  <Style Selector="Border.badge.fastest">
+    <Setter Property="Background" Value="{DynamicResource SuccessBackgroundBrush}" />
+  </Style>
+  <Style Selector="Border.badge.fastest > TextBlock">
+    <Setter Property="Foreground" Value="{DynamicResource SuccessForegroundBrush}" />
+  </Style>
+  <Style Selector="Border.badge.slowest">
+    <Setter Property="Background" Value="{DynamicResource DangerBackgroundBrush}" />
+  </Style>
+  <Style Selector="Border.badge.slowest > TextBlock">
+    <Setter Property="Foreground" Value="{DynamicResource DangerForegroundBrush}" />
+  </Style>
+
+  <!-- 紀錄類型標籤：碼表藍、計時器紫。 -->
+  <Style Selector="Border.kindTag">
+    <Setter Property="CornerRadius" Value="{DynamicResource RadiusControl}" />
+    <Setter Property="Padding" Value="8,1" />
+    <Setter Property="VerticalAlignment" Value="Center" />
+    <Setter Property="Background" Value="{DynamicResource StopwatchTagBackgroundBrush}" />
+  </Style>
+  <Style Selector="Border.kindTag > TextBlock">
+    <Setter Property="FontSize" Value="{DynamicResource CaptionFontSize}" />
+    <Setter Property="FontWeight" Value="SemiBold" />
+    <Setter Property="Foreground" Value="{DynamicResource StopwatchTagForegroundBrush}" />
+  </Style>
+  <Style Selector="Border.kindTag.countdown">
+    <Setter Property="Background" Value="{DynamicResource CountdownTagBackgroundBrush}" />
+  </Style>
+  <Style Selector="Border.kindTag.countdown > TextBlock">
+    <Setter Property="Foreground" Value="{DynamicResource CountdownTagForegroundBrush}" />
+  </Style>
+
+  <!-- ===== 清單卡片列 ===== -->
+  <!-- 計次列：每圈一張小卡片。 -->
+  <Style Selector="Border.rowCard">
+    <Setter Property="Background" Value="{DynamicResource CardFillSecondaryBrush}" />
+    <Setter Property="BorderBrush" Value="{DynamicResource CardStrokeBrush}" />
+    <Setter Property="BorderThickness" Value="1" />
+    <Setter Property="CornerRadius" Value="{DynamicResource RadiusControl}" />
+    <Setter Property="Padding" Value="12,8" />
+  </Style>
+
+  <!-- 紀錄清單（ListBox.cardList）：項目是卡片列，選取時底色加深並在左側顯示 accent 指示條。 -->
+  <Style Selector="ListBox.cardList">
+    <Setter Property="Background" Value="Transparent" />
+    <Setter Property="Padding" Value="8" />
+  </Style>
+  <Style Selector="ListBox.cardList ListBoxItem">
+    <Setter Property="Padding" Value="0" />
+    <Setter Property="Margin" Value="0,0,0,4" />
+    <Setter Property="CornerRadius" Value="{DynamicResource RadiusControl}" />
+    <Setter Property="HorizontalContentAlignment" Value="Stretch" />
+  </Style>
+  <Style Selector="ListBox.cardList ListBoxItem /template/ ContentPresenter#PART_ContentPresenter">
+    <Setter Property="Background" Value="{DynamicResource CardFillSecondaryBrush}" />
+    <Setter Property="BorderBrush" Value="{DynamicResource CardStrokeBrush}" />
+    <Setter Property="BorderThickness" Value="1" />
+    <Setter Property="CornerRadius" Value="{DynamicResource RadiusControl}" />
+    <Setter Property="Transitions">
+      <Transitions>
+        <BrushTransition Property="Background" Duration="{StaticResource DurationFast}" />
+      </Transitions>
+    </Setter>
+  </Style>
+  <Style Selector="ListBox.cardList ListBoxItem:pointerover /template/ ContentPresenter#PART_ContentPresenter">
+    <Setter Property="Background" Value="{DynamicResource ControlFillSecondaryBrush}" />
+  </Style>
+  <Style Selector="ListBox.cardList ListBoxItem:selected /template/ ContentPresenter#PART_ContentPresenter">
+    <Setter Property="Background" Value="{DynamicResource SubtleFillSecondaryBrush}" />
+  </Style>
+  <Style Selector="ListBox.cardList ListBoxItem:selected:pointerover /template/ ContentPresenter#PART_ContentPresenter">
+    <Setter Property="Background" Value="{DynamicResource ControlFillSecondaryBrush}" />
+  </Style>
+  <Style Selector="ListBox.cardList ListBoxItem:pressed /template/ ContentPresenter#PART_ContentPresenter">
+    <Setter Property="Background" Value="{DynamicResource SubtleFillTertiaryBrush}" />
+  </Style>
+  <Style Selector="ListBox.cardList ListBoxItem Border.selectionPill">
+    <Setter Property="Width" Value="3" />
+    <Setter Property="Height" Value="16" />
+    <Setter Property="CornerRadius" Value="1.5" />
+    <Setter Property="HorizontalAlignment" Value="Left" />
+    <Setter Property="VerticalAlignment" Value="Center" />
+    <Setter Property="Background" Value="{DynamicResource AccentFillBrush}" />
+    <Setter Property="Opacity" Value="0" />
+    <Setter Property="Transitions">
+      <Transitions>
+        <DoubleTransition Property="Opacity" Duration="{StaticResource DurationFast}" Easing="{StaticResource EaseDecelerate}" />
+      </Transitions>
+    </Setter>
+  </Style>
+  <Style Selector="ListBox.cardList ListBoxItem:selected Border.selectionPill">
+    <Setter Property="Opacity" Value="1" />
+  </Style>
+
+  <!-- ===== InfoBar（提示列、時間到） ===== -->
+  <Style Selector="Border.infoBar">
+    <Setter Property="CornerRadius" Value="{DynamicResource RadiusControl}" />
+    <Setter Property="BorderThickness" Value="1" />
+    <Setter Property="BorderBrush" Value="{DynamicResource CardStrokeBrush}" />
+    <Setter Property="Padding" Value="16,8,8,8" />
+  </Style>
+  <Style Selector="Border.infoBar.caution">
+    <Setter Property="Background" Value="{DynamicResource CautionBackgroundBrush}" />
+  </Style>
+  <Style Selector="Border.infoBar.caution PathIcon.infoIcon">
+    <Setter Property="Foreground" Value="{DynamicResource CautionForegroundBrush}" />
+  </Style>
+  <Style Selector="Border.infoBar.danger">
+    <Setter Property="Background" Value="{DynamicResource DangerBackgroundBrush}" />
+  </Style>
+  <Style Selector="Border.infoBar.danger PathIcon.infoIcon">
+    <Setter Property="Foreground" Value="{DynamicResource DangerForegroundBrush}" />
+  </Style>
+  <Style Selector="Border.infoBar TextBlock, Border.infoBar SelectableTextBlock">
+    <Setter Property="Foreground" Value="{DynamicResource TextPrimaryBrush}" />
+  </Style>
+
+  <!-- ===== 空狀態：置中的圖示＋一行說明 ===== -->
+  <Style Selector="StackPanel.emptyState">
+    <Setter Property="HorizontalAlignment" Value="Center" />
+    <Setter Property="VerticalAlignment" Value="Center" />
+    <Setter Property="Spacing" Value="8" />
+    <Setter Property="Margin" Value="24,16" />
+  </Style>
+  <Style Selector="StackPanel.emptyState > PathIcon">
+    <Setter Property="Width" Value="32" />
+    <Setter Property="Height" Value="32" />
+    <Setter Property="HorizontalAlignment" Value="Center" />
+    <Setter Property="Foreground" Value="{DynamicResource TextTertiaryBrush}" />
+  </Style>
+  <Style Selector="StackPanel.emptyState > TextBlock">
+    <Setter Property="TextAlignment" Value="Center" />
+    <Setter Property="TextWrapping" Value="Wrap" />
+    <Setter Property="Foreground" Value="{DynamicResource TextSecondaryBrush}" />
+  </Style>
+</Styles>

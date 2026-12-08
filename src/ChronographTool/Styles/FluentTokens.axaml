@@ -1,0 +1,240 @@
+<!--
+  Fluent 2 design tokens：顏色、圓角、間距、字級、動畫。
+  View 與樣式只引用這裡的 key，不寫死色碼。顏色值參考 WinUI 3 / Fluent 2 的 neutral 色票；
+  Accent 一律引用系統的 SystemAccentColor 衍生色，跟隨 Windows 的強調色。
+  Card、Layer 等填色採半透明，讓 Windows 11 的 Mica 背景透出來。
+-->
+<ResourceDictionary xmlns="https://github.com/avaloniaui"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <ResourceDictionary.ThemeDictionaries>
+    <ResourceDictionary x:Key="Light">
+      <!-- 文字 -->
+      <SolidColorBrush x:Key="TextPrimaryBrush" Color="#E4000000" />
+      <SolidColorBrush x:Key="TextSecondaryBrush" Color="#9E000000" />
+      <SolidColorBrush x:Key="TextTertiaryBrush" Color="#72000000" />
+      <SolidColorBrush x:Key="TextDisabledBrush" Color="#5C000000" />
+      <SolidColorBrush x:Key="TextOnAccentBrush" Color="#FFFFFF" />
+      <SolidColorBrush x:Key="TextOnAccentDisabledBrush" Color="#FFFFFF" />
+      <SolidColorBrush x:Key="AccentTextBrush" Color="{DynamicResource SystemAccentColorDark2}" />
+
+      <!-- 層次：Layer（頁面底層）、Card（內容卡片） -->
+      <SolidColorBrush x:Key="LayerFillBrush" Color="#80FFFFFF" />
+      <SolidColorBrush x:Key="CardFillBrush" Color="#B3FFFFFF" />
+      <SolidColorBrush x:Key="CardFillSecondaryBrush" Color="#80F6F6F6" />
+      <SolidColorBrush x:Key="CardStrokeBrush" Color="#0F000000" />
+      <SolidColorBrush x:Key="DividerStrokeBrush" Color="#0F000000" />
+
+      <!-- 控制項填色 -->
+      <SolidColorBrush x:Key="ControlFillBrush" Color="#B3FFFFFF" />
+      <SolidColorBrush x:Key="ControlFillSecondaryBrush" Color="#80F9F9F9" />
+      <SolidColorBrush x:Key="ControlFillTertiaryBrush" Color="#4DF9F9F9" />
+      <SolidColorBrush x:Key="ControlFillDisabledBrush" Color="#4DF9F9F9" />
+      <SolidColorBrush x:Key="ControlStrokeBrush" Color="#0F000000" />
+      <SolidColorBrush x:Key="ControlStrokeSecondaryBrush" Color="#29000000" />
+      <SolidColorBrush x:Key="SubtleFillSecondaryBrush" Color="#09000000" />
+      <SolidColorBrush x:Key="SubtleFillTertiaryBrush" Color="#06000000" />
+
+      <!-- Accent -->
+      <SolidColorBrush x:Key="AccentFillBrush" Color="{DynamicResource SystemAccentColorDark1}" />
+      <SolidColorBrush x:Key="AccentFillSecondaryBrush" Color="{DynamicResource SystemAccentColorDark1}" Opacity="0.9" />
+      <SolidColorBrush x:Key="AccentFillTertiaryBrush" Color="{DynamicResource SystemAccentColorDark1}" Opacity="0.8" />
+      <SolidColorBrush x:Key="AccentFillDisabledBrush" Color="#37000000" />
+
+      <!-- 進度環 -->
+      <SolidColorBrush x:Key="RingTrackBrush" Color="#1A000000" />
+      <SolidColorBrush x:Key="RingAccentBrush" Color="{DynamicResource SystemAccentColorDark1}" />
+
+      <!-- 狀態色：成功（最快圈）、危險（最慢圈、時間到）、注意（提示列） -->
+      <SolidColorBrush x:Key="SuccessForegroundBrush" Color="#0F7B0F" />
+      <SolidColorBrush x:Key="SuccessBackgroundBrush" Color="#DFF6DD" />
+      <SolidColorBrush x:Key="DangerForegroundBrush" Color="#C42B1C" />
+      <SolidColorBrush x:Key="DangerBackgroundBrush" Color="#FDE7E9" />
+      <SolidColorBrush x:Key="CautionForegroundBrush" Color="#9D5D00" />
+      <SolidColorBrush x:Key="CautionBackgroundBrush" Color="#FFF4CE" />
+
+      <!-- 紀錄類型標籤 -->
+      <SolidColorBrush x:Key="StopwatchTagBackgroundBrush" Color="#1F0067C0" />
+      <SolidColorBrush x:Key="StopwatchTagForegroundBrush" Color="#005A9E" />
+      <SolidColorBrush x:Key="CountdownTagBackgroundBrush" Color="#1F8764B8" />
+      <SolidColorBrush x:Key="CountdownTagForegroundBrush" Color="#6B4FA0" />
+
+      <!-- 覆寫 FluentTheme 內建按鈕的各狀態色（內建是灰紫色的半透明底），改用 Fluent 2 的 control／accent token。 -->
+      <SolidColorBrush x:Key="ButtonBackground" Color="#B3FFFFFF" />
+      <SolidColorBrush x:Key="ButtonBackgroundPointerOver" Color="#80F9F9F9" />
+      <SolidColorBrush x:Key="ButtonBackgroundPressed" Color="#4DF9F9F9" />
+      <SolidColorBrush x:Key="ButtonBorderBrush" Color="#1A000000" />
+      <SolidColorBrush x:Key="ButtonBorderBrushPointerOver" Color="#1A000000" />
+      <SolidColorBrush x:Key="ButtonBorderBrushPressed" Color="#0F000000" />
+      <SolidColorBrush x:Key="ButtonForeground" Color="#E4000000" />
+      <SolidColorBrush x:Key="ButtonForegroundPointerOver" Color="#E4000000" />
+      <SolidColorBrush x:Key="ButtonForegroundPressed" Color="#9E000000" />
+      <SolidColorBrush x:Key="AccentButtonBackground" Color="{DynamicResource SystemAccentColorDark1}" />
+      <SolidColorBrush x:Key="AccentButtonBackgroundPointerOver" Color="{DynamicResource SystemAccentColorDark1}" Opacity="0.9" />
+      <SolidColorBrush x:Key="AccentButtonBackgroundPressed" Color="{DynamicResource SystemAccentColorDark1}" Opacity="0.8" />
+      <SolidColorBrush x:Key="AccentButtonBorderBrush" Color="#14FFFFFF" />
+      <SolidColorBrush x:Key="AccentButtonBorderBrushPointerOver" Color="#14FFFFFF" />
+      <SolidColorBrush x:Key="AccentButtonBorderBrushPressed" Color="Transparent" />
+      <SolidColorBrush x:Key="AccentButtonForeground" Color="#FFFFFF" />
+      <SolidColorBrush x:Key="AccentButtonForegroundPointerOver" Color="#FFFFFF" />
+      <SolidColorBrush x:Key="AccentButtonForegroundPressed" Color="#B3FFFFFF" />
+      <!-- 輸入控制項（ComboBox、日期選擇器、文字框、NumericUpDown）：細描邊＋control 填色，取代內建的深色粗框。 -->
+      <SolidColorBrush x:Key="ComboBoxBackground" Color="#B3FFFFFF" />
+      <SolidColorBrush x:Key="ComboBoxBackgroundPointerOver" Color="#80F9F9F9" />
+      <SolidColorBrush x:Key="ComboBoxBorderBrush" Color="#29000000" />
+      <SolidColorBrush x:Key="ComboBoxBorderBrushPointerOver" Color="#29000000" />
+      <SolidColorBrush x:Key="CalendarDatePickerBackground" Color="#B3FFFFFF" />
+      <SolidColorBrush x:Key="CalendarDatePickerBackgroundPointerOver" Color="#80F9F9F9" />
+      <SolidColorBrush x:Key="CalendarDatePickerBorderBrush" Color="#29000000" />
+      <SolidColorBrush x:Key="CalendarDatePickerBorderBrushPointerOver" Color="#29000000" />
+      <SolidColorBrush x:Key="TextControlBackground" Color="#B3FFFFFF" />
+      <SolidColorBrush x:Key="TextControlBackgroundPointerOver" Color="#80F9F9F9" />
+      <SolidColorBrush x:Key="TextControlBorderBrush" Color="#29000000" />
+      <SolidColorBrush x:Key="TextControlBorderBrushPointerOver" Color="#29000000" />
+      <!-- NumericUpDown 的上下鈕（RepeatButton）：停用時（已到最小／最大值）不顯示色塊，只讓箭頭變淡。 -->
+      <SolidColorBrush x:Key="RepeatButtonBackgroundDisabled" Color="Transparent" />
+      <SolidColorBrush x:Key="RepeatButtonBorderBrushDisabled" Color="Transparent" />
+      <SolidColorBrush x:Key="RepeatButtonForegroundDisabled" Color="#5C000000" />
+      <SolidColorBrush x:Key="ButtonBackgroundDisabled" Color="#4DF9F9F9" />
+      <SolidColorBrush x:Key="ButtonBorderBrushDisabled" Color="#0F000000" />
+      <SolidColorBrush x:Key="ButtonForegroundDisabled" Color="#5C000000" />
+      <SolidColorBrush x:Key="AccentButtonBackgroundDisabled" Color="#37000000" />
+      <SolidColorBrush x:Key="AccentButtonBorderBrushDisabled" Color="Transparent" />
+      <SolidColorBrush x:Key="AccentButtonForegroundDisabled" Color="#FFFFFF" />
+
+      <BoxShadows x:Key="CardShadow">0 1 2 0 #0A000000</BoxShadows>
+    </ResourceDictionary>
+
+    <ResourceDictionary x:Key="Dark">
+      <SolidColorBrush x:Key="TextPrimaryBrush" Color="#FFFFFF" />
+      <SolidColorBrush x:Key="TextSecondaryBrush" Color="#C5FFFFFF" />
+      <SolidColorBrush x:Key="TextTertiaryBrush" Color="#87FFFFFF" />
+      <SolidColorBrush x:Key="TextDisabledBrush" Color="#5DFFFFFF" />
+      <SolidColorBrush x:Key="TextOnAccentBrush" Color="#000000" />
+      <SolidColorBrush x:Key="TextOnAccentDisabledBrush" Color="#87FFFFFF" />
+      <SolidColorBrush x:Key="AccentTextBrush" Color="{DynamicResource SystemAccentColorLight3}" />
+
+      <SolidColorBrush x:Key="LayerFillBrush" Color="#4C3A3A3A" />
+      <SolidColorBrush x:Key="CardFillBrush" Color="#0DFFFFFF" />
+      <SolidColorBrush x:Key="CardFillSecondaryBrush" Color="#08FFFFFF" />
+      <SolidColorBrush x:Key="CardStrokeBrush" Color="#14FFFFFF" />
+      <SolidColorBrush x:Key="DividerStrokeBrush" Color="#15FFFFFF" />
+
+      <SolidColorBrush x:Key="ControlFillBrush" Color="#0FFFFFFF" />
+      <SolidColorBrush x:Key="ControlFillSecondaryBrush" Color="#15FFFFFF" />
+      <SolidColorBrush x:Key="ControlFillTertiaryBrush" Color="#08FFFFFF" />
+      <SolidColorBrush x:Key="ControlFillDisabledBrush" Color="#0BFFFFFF" />
+      <SolidColorBrush x:Key="ControlStrokeBrush" Color="#12FFFFFF" />
+      <SolidColorBrush x:Key="ControlStrokeSecondaryBrush" Color="#18FFFFFF" />
+      <SolidColorBrush x:Key="SubtleFillSecondaryBrush" Color="#0FFFFFFF" />
+      <SolidColorBrush x:Key="SubtleFillTertiaryBrush" Color="#0AFFFFFF" />
+
+      <SolidColorBrush x:Key="AccentFillBrush" Color="{DynamicResource SystemAccentColorLight2}" />
+      <SolidColorBrush x:Key="AccentFillSecondaryBrush" Color="{DynamicResource SystemAccentColorLight2}" Opacity="0.9" />
+      <SolidColorBrush x:Key="AccentFillTertiaryBrush" Color="{DynamicResource SystemAccentColorLight2}" Opacity="0.8" />
+      <SolidColorBrush x:Key="AccentFillDisabledBrush" Color="#28FFFFFF" />
+
+      <SolidColorBrush x:Key="RingTrackBrush" Color="#1FFFFFFF" />
+      <SolidColorBrush x:Key="RingAccentBrush" Color="{DynamicResource SystemAccentColorLight2}" />
+
+      <SolidColorBrush x:Key="SuccessForegroundBrush" Color="#6CCB5F" />
+      <SolidColorBrush x:Key="SuccessBackgroundBrush" Color="#393D1B" />
+      <SolidColorBrush x:Key="DangerForegroundBrush" Color="#FF99A4" />
+      <SolidColorBrush x:Key="DangerBackgroundBrush" Color="#442726" />
+      <SolidColorBrush x:Key="CautionForegroundBrush" Color="#FCE100" />
+      <SolidColorBrush x:Key="CautionBackgroundBrush" Color="#433519" />
+
+      <SolidColorBrush x:Key="StopwatchTagBackgroundBrush" Color="#3360B6F0" />
+      <SolidColorBrush x:Key="StopwatchTagForegroundBrush" Color="#A9D6F7" />
+      <SolidColorBrush x:Key="CountdownTagBackgroundBrush" Color="#33B89AE8" />
+      <SolidColorBrush x:Key="CountdownTagForegroundBrush" Color="#D4C2F5" />
+
+      <SolidColorBrush x:Key="ButtonBackground" Color="#0FFFFFFF" />
+      <SolidColorBrush x:Key="ButtonBackgroundPointerOver" Color="#15FFFFFF" />
+      <SolidColorBrush x:Key="ButtonBackgroundPressed" Color="#08FFFFFF" />
+      <SolidColorBrush x:Key="ButtonBorderBrush" Color="#18FFFFFF" />
+      <SolidColorBrush x:Key="ButtonBorderBrushPointerOver" Color="#18FFFFFF" />
+      <SolidColorBrush x:Key="ButtonBorderBrushPressed" Color="#12FFFFFF" />
+      <SolidColorBrush x:Key="ButtonForeground" Color="#FFFFFF" />
+      <SolidColorBrush x:Key="ButtonForegroundPointerOver" Color="#FFFFFF" />
+      <SolidColorBrush x:Key="ButtonForegroundPressed" Color="#C5FFFFFF" />
+      <SolidColorBrush x:Key="AccentButtonBackground" Color="{DynamicResource SystemAccentColorLight2}" />
+      <SolidColorBrush x:Key="AccentButtonBackgroundPointerOver" Color="{DynamicResource SystemAccentColorLight2}" Opacity="0.9" />
+      <SolidColorBrush x:Key="AccentButtonBackgroundPressed" Color="{DynamicResource SystemAccentColorLight2}" Opacity="0.8" />
+      <SolidColorBrush x:Key="AccentButtonBorderBrush" Color="#14FFFFFF" />
+      <SolidColorBrush x:Key="AccentButtonBorderBrushPointerOver" Color="#14FFFFFF" />
+      <SolidColorBrush x:Key="AccentButtonBorderBrushPressed" Color="Transparent" />
+      <SolidColorBrush x:Key="AccentButtonForeground" Color="#000000" />
+      <SolidColorBrush x:Key="AccentButtonForegroundPointerOver" Color="#000000" />
+      <SolidColorBrush x:Key="AccentButtonForegroundPressed" Color="#80000000" />
+      <SolidColorBrush x:Key="ComboBoxBackground" Color="#0FFFFFFF" />
+      <SolidColorBrush x:Key="ComboBoxBackgroundPointerOver" Color="#15FFFFFF" />
+      <SolidColorBrush x:Key="ComboBoxBorderBrush" Color="#18FFFFFF" />
+      <SolidColorBrush x:Key="ComboBoxBorderBrushPointerOver" Color="#18FFFFFF" />
+      <SolidColorBrush x:Key="CalendarDatePickerBackground" Color="#0FFFFFFF" />
+      <SolidColorBrush x:Key="CalendarDatePickerBackgroundPointerOver" Color="#15FFFFFF" />
+      <SolidColorBrush x:Key="CalendarDatePickerBorderBrush" Color="#18FFFFFF" />
+      <SolidColorBrush x:Key="CalendarDatePickerBorderBrushPointerOver" Color="#18FFFFFF" />
+      <SolidColorBrush x:Key="TextControlBackground" Color="#0FFFFFFF" />
+      <SolidColorBrush x:Key="TextControlBackgroundPointerOver" Color="#15FFFFFF" />
+      <SolidColorBrush x:Key="TextControlBorderBrush" Color="#18FFFFFF" />
+      <SolidColorBrush x:Key="TextControlBorderBrushPointerOver" Color="#18FFFFFF" />
+      <SolidColorBrush x:Key="RepeatButtonBackgroundDisabled" Color="Transparent" />
+      <SolidColorBrush x:Key="RepeatButtonBorderBrushDisabled" Color="Transparent" />
+      <SolidColorBrush x:Key="RepeatButtonForegroundDisabled" Color="#5DFFFFFF" />
+      <SolidColorBrush x:Key="ButtonBackgroundDisabled" Color="#0BFFFFFF" />
+      <SolidColorBrush x:Key="ButtonBorderBrushDisabled" Color="#12FFFFFF" />
+      <SolidColorBrush x:Key="ButtonForegroundDisabled" Color="#5DFFFFFF" />
+      <SolidColorBrush x:Key="AccentButtonBackgroundDisabled" Color="#28FFFFFF" />
+      <SolidColorBrush x:Key="AccentButtonBorderBrushDisabled" Color="Transparent" />
+      <SolidColorBrush x:Key="AccentButtonForegroundDisabled" Color="#87FFFFFF" />
+
+      <BoxShadows x:Key="CardShadow">0 1 2 0 #1A000000</BoxShadows>
+    </ResourceDictionary>
+  </ResourceDictionary.ThemeDictionaries>
+
+  <!-- 圓角 -->
+  <CornerRadius x:Key="RadiusControl">4</CornerRadius>
+  <CornerRadius x:Key="RadiusCard">8</CornerRadius>
+  <CornerRadius x:Key="RadiusContainer">8</CornerRadius>
+  <CornerRadius x:Key="RadiusCircular">999</CornerRadius>
+
+  <!-- 間距（4 的倍數） -->
+  <x:Double x:Key="SpaceXS">4</x:Double>
+  <x:Double x:Key="SpaceS">8</x:Double>
+  <x:Double x:Key="SpaceM">12</x:Double>
+  <x:Double x:Key="SpaceL">16</x:Double>
+  <x:Double x:Key="SpaceXL">24</x:Double>
+  <x:Double x:Key="SpaceXXL">32</x:Double>
+  <Thickness x:Key="PagePadding">24,8,24,16</Thickness>
+  <Thickness x:Key="CardPadding">16,12</Thickness>
+
+  <!-- 字型：Segoe UI Variable（Windows 11 內建），找不到時退回 Segoe UI。 -->
+  <FontFamily x:Key="TextFont">Segoe UI Variable Text, Segoe UI</FontFamily>
+  <FontFamily x:Key="DisplayFont">Segoe UI Variable Display, Segoe UI</FontFamily>
+  <!-- 等寬字型只用在授權全文（保留條文原本的對齊）；計時數字改用 DisplayFont＋tabular numbers。 -->
+  <FontFamily x:Key="MonoFont">Cascadia Mono, Consolas, Courier New</FontFamily>
+
+  <!-- 字級（Fluent 2 type ramp）：大小／行高 -->
+  <x:Double x:Key="CaptionFontSize">12</x:Double>
+  <x:Double x:Key="CaptionLineHeight">16</x:Double>
+  <x:Double x:Key="BodyFontSize">14</x:Double>
+  <x:Double x:Key="BodyLineHeight">20</x:Double>
+  <x:Double x:Key="SubtitleFontSize">20</x:Double>
+  <x:Double x:Key="SubtitleLineHeight">28</x:Double>
+  <x:Double x:Key="TitleFontSize">28</x:Double>
+  <x:Double x:Key="TitleLineHeight">36</x:Double>
+  <x:Double x:Key="LargeTitleFontSize">40</x:Double>
+  <x:Double x:Key="DisplayFontSize">68</x:Double>
+  <!-- 進度環中央的大數字：一般視窗 48（介於 Large Title 與 Display 之間，不超出圓環內徑），
+       全螢幕 68（Display）。圓環在 300×300 的座標內繪製，再由 Viewbox 等比縮放。 -->
+  <x:Double x:Key="RingDigitsFontSize">48</x:Double>
+  <x:Double x:Key="RingFractionFontSize">20</x:Double>
+
+  <!-- 動畫：Fluent 2 easing（decelerate 進場、accelerate 離場）與時長 -->
+  <SplineEasing x:Key="EaseDecelerate" X1="0" Y1="0" X2="0" Y2="1" />
+  <SplineEasing x:Key="EaseAccelerate" X1="1" Y1="0" X2="1" Y2="1" />
+  <SplineEasing x:Key="EaseStandard" X1="0.33" Y1="0" X2="0.67" Y2="1" />
+  <x:TimeSpan x:Key="DurationFast">0:0:0.15</x:TimeSpan>
+  <x:TimeSpan x:Key="DurationNormal">0:0:0.2</x:TimeSpan>
+  <x:TimeSpan x:Key="DurationSlow">0:0:0.3</x:TimeSpan>
+</ResourceDictionary>

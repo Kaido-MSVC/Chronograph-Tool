@@ -68,6 +68,13 @@ Chronograph Tool 本身以 MIT 授權釋出（見 LICENSE）。
   著作權：Tom Deseyn
   網址：https://github.com/tmds/Tmds.DBus
 
+[Fluent System Icons] 授權：MIT（條文見第 1 節）
+  內容：14 個 20px Regular 圖示的向量路徑資料（未修改），內嵌在程式中
+        （原始碼 src/ChronographTool/Styles/Icons.axaml），沒有獨立檔案。
+  著作權：Copyright (c) 2020 Microsoft Corporation
+          （取自 GitHub 原始碼庫的 LICENSE）
+  網址：https://github.com/microsoft/fluentui-system-icons
+
 未列入（不會進入發行版）：
 - Avalonia.BuildServices 12.0.0：僅在建置時使用的 MSBuild 工具，不會複製到發行版。
 - HarfBuzzSharp／SkiaSharp 的 NativeAssets.Linux、NativeAssets.macOS、NativeAssets.WebAssembly：
@@ -77,7 +84,7 @@ Chronograph Tool 本身以 MIT 授權釋出（見 LICENSE）。
 目錄
 ================================================================================
 
-1. MIT License（Avalonia、MicroCom.Runtime、Tmds.DBus.Protocol 共用條文）
+1. MIT License（Avalonia、MicroCom.Runtime、Tmds.DBus.Protocol、Fluent System Icons 共用條文）
 2. SkiaSharp / HarfBuzzSharp — LICENSE.txt
 3. CommunityToolkit.Mvvm — License.md 與 ThirdPartyNotices.txt
 4. ANGLE（Avalonia.Angle.Windows.Natives）— LICENSE
@@ -85,7 +92,7 @@ Chronograph Tool 本身以 MIT 授權釋出（見 LICENSE）。
    （Skia、HarfBuzz 及其相依元件）
 
 ################################################################################
-# 1. MIT License — Avalonia / MicroCom.Runtime / Tmds.DBus.Protocol
+# 1. MIT License — Avalonia / MicroCom.Runtime / Tmds.DBus.Protocol / Fluent System Icons
 ################################################################################
 
 MIT License
@@ -96,6 +103,7 @@ Copyright (c) AvaloniaUI OÜ
    Avalonia.FreeDesktop.AtSpi, Avalonia.Remote.Protocol 12.2.1)
 Copyright 2021 © Nikita Tsukanov (MicroCom.Runtime 0.11.7)
 Tom Deseyn (Tmds.DBus.Protocol 0.94.1)
+Copyright (c) 2020 Microsoft Corporation (Fluent System Icons)
 
 Permission is hereby granted, free of charge, to any person obtaining a copy of this software and
 associated documentation files (the "Software"), to deal in the Software without restriction, including

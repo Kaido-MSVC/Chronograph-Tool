@@ -5,66 +5,103 @@
              x:Class="ChronographTool.Views.StopwatchView"
              x:DataType="vm:StopwatchViewModel">
 
-  <!-- 進度環與計次清單依視窗高度按比例縮放（Viewbox），小視窗也不會把清單擠掉。 -->
-  <Grid RowDefinitions="3*,Auto,Auto,2*" Margin="24,4,24,16" MaxWidth="760">
-    <Viewbox MaxHeight="300" MinHeight="150" Stretch="Uniform">
-      <Panel Width="300" Height="300" Classes.running="{Binding IsRunning}">
+  <!-- 進度環與計次清單依視窗高度按比例縮放（Viewbox），小視窗也不會把清單擠掉。
+       全螢幕時（tabContent／ringBox／hideInFullScreen，見 Styles/FluentControls.axaml）進度環隨螢幕放大、
+       隱藏快捷鍵提示；計次清單保留，計時中按 L 仍看得到每一圈。 -->
+  <Grid Classes="tabContent" RowDefinitions="3*,Auto,Auto,2*" Margin="{StaticResource PagePadding}">
+    <!-- 進度環：每 60 秒繞一圈，像秒針。 -->
+    <Viewbox Classes="ringBox" MinHeight="150" Stretch="Uniform">
+      <Panel Classes="ringPanel" Classes.running="{Binding IsRunning}">
         <Ellipse Classes="ringTrack" Margin="6" />
         <Arc Classes="ringValue" Margin="6" SweepAngle="{Binding Display, Converter={x:Static views:RingAngles.SecondHand}}" />
-        <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center" Spacing="0">
-          <TextBlock Classes="digits ringTime" FontSize="46" FontWeight="Light" HorizontalAlignment="Center"
-                     Text="{Binding Display, Converter={x:Static views:TimeParts.Main}}" />
-          <TextBlock Classes="digits muted" FontSize="24" FontWeight="Light" HorizontalAlignment="Center"
-                     Text="{Binding Display, Converter={x:Static views:TimeParts.Fraction}}" />
+        <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center">
+          <TextBlock Classes="digits ringTime" Text="{Binding Display, Converter={x:Static views:TimeParts.Main}}" />
+          <TextBlock Classes="digits ringFraction" Text="{Binding Display, Converter={x:Static views:TimeParts.Fraction}}" />
         </StackPanel>
       </Panel>
     </Viewbox>
 
-    <StackPanel Grid.Row="1" Orientation="Horizontal" HorizontalAlignment="Center" Spacing="12" Margin="0,14,0,0">
-      <Button Classes="primary accent" Content="{Binding StartPauseText}" Command="{Binding StartPauseCommand}" />
-      <Button Classes="secondary" Content="計次" Command="{Binding LapCommand}" />
-      <Button Classes="secondary" Content="重置" Command="{Binding ResetCommand}" />
+    <!-- 全螢幕切換：疊在進度環那一列的右上角，不佔版面（與計時器頁相同）。 -->
+    <Button Classes="subtle fullScreenToggle" HorizontalAlignment="Right" VerticalAlignment="Top"
+            Command="{Binding $parent[Window].((vm:MainWindowViewModel)DataContext).ToggleFullScreenCommand}">
+      <Panel>
+        <PathIcon Classes="enterIcon" Data="{StaticResource IconFullScreenMaximize}" />
+        <PathIcon Classes="exitIcon" Data="{StaticResource IconFullScreenMinimize}" />
+      </Panel>
+    </Button>
+
+    <StackPanel Grid.Row="1" Orientation="Horizontal" HorizontalAlignment="Center" Spacing="8" Margin="0,16,0,0">
+      <Button Classes="action accent" Command="{Binding StartPauseCommand}"
+              ToolTip.Tip="{Binding StartPauseText, StringFormat='{}{0}（空白鍵）'}"
+              AutomationProperties.Name="{Binding StartPauseText}">
+        <StackPanel Classes="iconLabel">
+          <Panel Classes="playPause" Classes.running="{Binding IsRunning}">
+            <PathIcon Classes="play" Data="{StaticResource IconPlay}" />
+            <PathIcon Classes="pause" Data="{StaticResource IconPause}" />
+          </Panel>
+          <TextBlock Text="{Binding StartPauseText}" />
+        </StackPanel>
+      </Button>
+      <Button Classes="action" Command="{Binding LapCommand}" ToolTip.Tip="計次（L）" AutomationProperties.Name="計次">
+        <StackPanel Classes="iconLabel">
+          <PathIcon Data="{StaticResource IconFlag}" />
+          <TextBlock Text="計次" />
+        </StackPanel>
+      </Button>
+      <Button Classes="action" Command="{Binding ResetCommand}" ToolTip.Tip="重置並存成紀錄（R）" AutomationProperties.Name="重置">
+        <StackPanel Classes="iconLabel">
+          <PathIcon Data="{StaticResource IconReset}" />
+          <TextBlock Text="重置" />
+        </StackPanel>
+      </Button>
     </StackPanel>
 
-    <StackPanel Grid.Row="2" Classes="hints" Orientation="Horizontal" HorizontalAlignment="Center" Spacing="6" Margin="0,12,0,14">
-      <Border Classes="kbd"><TextBlock Text="空白鍵" /></Border>
-      <TextBlock Text="開始／暫停" Margin="0,0,8,0" />
-      <Border Classes="kbd"><TextBlock Text="L" /></Border>
-      <TextBlock Text="計次" Margin="0,0,8,0" />
-      <Border Classes="kbd"><TextBlock Text="R" /></Border>
-      <TextBlock Text="重置（自動存成紀錄）" />
-    </StackPanel>
+    <TextBlock Grid.Row="2" Classes="caption tertiary hideInFullScreen" HorizontalAlignment="Center" TextAlignment="Center"
+               TextWrapping="Wrap" Margin="0,8,0,16"
+               Text="空白鍵 開始／暫停　·　L 計次　·　R 重置（自動存成紀錄）　·　F11／F 全螢幕" />
 
-    <Border Grid.Row="3" Classes="panel" MinHeight="110">
-      <Grid RowDefinitions="Auto,Auto,*">
-        <Grid ColumnDefinitions="80,*,*" Margin="16,10,16,8">
-          <TextBlock Classes="section" Text="圈" />
-          <TextBlock Grid.Column="1" Classes="section" Text="單圈時間" />
-          <TextBlock Grid.Column="2" Classes="section" Text="累計時間" />
+    <!-- 計次清單：每圈一張卡片列；最新的一圈在最上面。全螢幕時寬度維持 760，不會拉滿整個螢幕。 -->
+    <Border Grid.Row="3" Classes="card lapCard" MinHeight="120">
+      <Grid RowDefinitions="Auto,*">
+        <Grid ColumnDefinitions="64,*,*" Margin="25,10,25,6">
+          <TextBlock Classes="caption secondary" Text="圈" />
+          <TextBlock Grid.Column="1" Classes="caption secondary" Text="單圈時間" />
+          <TextBlock Grid.Column="2" Classes="caption secondary" Text="累計時間" HorizontalAlignment="Right" />
         </Grid>
-        <Border Grid.Row="1" Classes="divider" Margin="12,0" />
-        <TextBlock Grid.Row="2" Classes="muted" Text="計時中按「計次」記錄每一圈。"
-                   HorizontalAlignment="Center" VerticalAlignment="Center" Margin="0,16"
-                   IsVisible="{Binding !HasLaps}" />
-        <ListBox Grid.Row="2" ItemsSource="{Binding Laps}" Background="Transparent" Focusable="False" Margin="0,4">
-          <ListBox.ItemTemplate>
-            <DataTemplate x:DataType="vm:LapItemViewModel">
-              <Grid ColumnDefinitions="80,*,*">
-                <TextBlock Classes="digits muted" Text="{Binding NumberText}" VerticalAlignment="Center" />
-                <StackPanel Grid.Column="1" Orientation="Horizontal">
-                  <TextBlock Classes="digits" Text="{Binding SplitText}" VerticalAlignment="Center" />
-                  <Border Classes="badge fastest" IsVisible="{Binding IsFastest}">
-                    <TextBlock Text="最快" />
-                  </Border>
-                  <Border Classes="badge slowest" IsVisible="{Binding IsSlowest}">
-                    <TextBlock Text="最慢" />
-                  </Border>
-                </StackPanel>
-                <TextBlock Grid.Column="2" Classes="digits muted" Text="{Binding CumulativeText}" VerticalAlignment="Center" />
-              </Grid>
-            </DataTemplate>
-          </ListBox.ItemTemplate>
-        </ListBox>
+        <StackPanel Grid.Row="1" Classes="emptyState" IsVisible="{Binding !HasLaps}">
+          <PathIcon Data="{StaticResource IconFlag}" />
+          <TextBlock Text="計時中按「計次」記錄每一圈" />
+        </StackPanel>
+        <!-- 用不虛擬化的 ItemsControl：容器不回收，捲動時不會重建；進場動畫只對新加入的一圈播放一次。 -->
+        <ScrollViewer Grid.Row="1" IsVisible="{Binding HasLaps}" Padding="12,0,12,8">
+          <ItemsControl ItemsSource="{Binding Laps}" views:ListEntrance.AnimateNewItems="True">
+            <ItemsControl.ItemsPanel>
+              <ItemsPanelTemplate>
+                <StackPanel Spacing="4" />
+              </ItemsPanelTemplate>
+            </ItemsControl.ItemsPanel>
+            <ItemsControl.ItemTemplate>
+              <DataTemplate x:DataType="vm:LapItemViewModel">
+                <Border Classes="rowCard">
+                  <Grid ColumnDefinitions="64,*,*">
+                    <TextBlock Classes="digits secondary" Text="{Binding NumberText}" VerticalAlignment="Center" />
+                    <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="8">
+                      <TextBlock Classes="digits" Text="{Binding SplitText}" VerticalAlignment="Center" />
+                      <Border Classes="badge fastest" IsVisible="{Binding IsFastest}">
+                        <TextBlock Text="最快" />
+                      </Border>
+                      <Border Classes="badge slowest" IsVisible="{Binding IsSlowest}">
+                        <TextBlock Text="最慢" />
+                      </Border>
+                    </StackPanel>
+                    <TextBlock Grid.Column="2" Classes="digits secondary" Text="{Binding CumulativeText}"
+                               HorizontalAlignment="Right" VerticalAlignment="Center" />
+                  </Grid>
+                </Border>
+              </DataTemplate>
+            </ItemsControl.ItemTemplate>
+          </ItemsControl>
+        </ScrollViewer>
       </Grid>
     </Border>
   </Grid>

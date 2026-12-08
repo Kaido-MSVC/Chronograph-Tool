@@ -14,7 +14,7 @@
         WindowDecorationsTheme="{StaticResource MainWindowDecorations}"
         Classes.fullscreen="{Binding IsFullScreen}">
   <!-- Windows 11 使用 Mica 背景並把內容延伸到標題列；不支援時自動退回 Fluent 的實色底（TransparencyBackgroundFallback）。 -->
-  <!-- 全螢幕時視窗帶 fullscreen class；各分頁用 App.axaml 的 tabContent／ringBox／hideInFullScreen 調整版面。
+  <!-- 全螢幕時視窗帶 fullscreen class；各分頁用 Styles/FluentControls.axaml 的 tabContent／ringBox／hideInFullScreen 調整版面。
        系統標題列按鈕改由 Avalonia 在游標移到螢幕頂端時浮出。 -->
 
   <DockPanel>
@@ -32,23 +32,22 @@
                 Stroke="{DynamicResource RingAccentBrush}" />
         </Canvas>
       </Viewbox>
-      <TextBlock Grid.Column="1" Text="Chronograph Tool" FontSize="12" VerticalAlignment="Center" Classes="muted" />
+      <TextBlock Grid.Column="1" Classes="caption secondary" Text="Chronograph Tool" VerticalAlignment="Center" />
     </Grid>
 
-    <!-- 提示列：載入失敗、存檔失敗、匯出結果等訊息。 -->
-    <Border DockPanel.Dock="Top" IsVisible="{Binding HasNotice}" Margin="16,4,16,4" CornerRadius="8"
-            Background="{DynamicResource NoticeBrush}" Padding="16,10">
-      <Grid ColumnDefinitions="*,Auto">
-        <SelectableTextBlock Text="{Binding Notice}" TextWrapping="Wrap" VerticalAlignment="Center"
-                             Foreground="{DynamicResource NoticeTextBrush}" />
-        <Button Grid.Column="1" Content="關閉" Margin="12,0,0,0" VerticalAlignment="Top"
+    <!-- 提示列（InfoBar，注意）：載入失敗、存檔失敗、匯出結果等訊息。訊息有成功也有失敗，圖示用中性的資訊圖示。 -->
+    <Border DockPanel.Dock="Top" Classes="infoBar caution" IsVisible="{Binding HasNotice}" Margin="16,4,16,4">
+      <Grid ColumnDefinitions="Auto,*,Auto">
+        <PathIcon Classes="infoIcon" Data="{StaticResource IconInfo}" VerticalAlignment="Top" Margin="0,2,12,0" />
+        <SelectableTextBlock Grid.Column="1" Text="{Binding Notice}" TextWrapping="Wrap" VerticalAlignment="Center" />
+        <Button Grid.Column="2" Content="關閉" Margin="12,0,0,0" VerticalAlignment="Top"
                 Command="{Binding DismissNoticeCommand}" />
       </Grid>
     </Border>
 
     <Grid>
-      <TabControl Theme="{StaticResource SegmentedTabControl}" SelectedIndex="{Binding SelectedTab}"
-                  Classes.immersive="{Binding IsFullScreen}">
+      <views:PivotTabControl Theme="{StaticResource PivotTabControl}" SelectedIndex="{Binding SelectedTab}"
+                             Classes.immersive="{Binding IsFullScreen}">
         <TabItem Header="碼表">
           <views:StopwatchView DataContext="{Binding Stopwatch}" />
         </TabItem>
@@ -58,12 +57,14 @@
         <TabItem Header="紀錄">
           <views:RecordsView DataContext="{Binding Records}" />
         </TabItem>
-      </TabControl>
+      </views:PivotTabControl>
 
-      <!-- 「關於」：與分頁列同一列，靠右的低調文字按鈕。 -->
-      <Button Classes="subtle" Content="關於" Click="OnAboutClick" IsVisible="{Binding !IsFullScreen}"
-              HorizontalAlignment="Right" VerticalAlignment="Top" Margin="0,8,16,0"
-              ToolTip.Tip="版本、著作權與授權資訊" />
+      <!-- 「關於」：與分頁列同一列，靠右的 subtle 圖示按鈕。 -->
+      <Button Classes="subtle" Click="OnAboutClick" IsVisible="{Binding !IsFullScreen}"
+              HorizontalAlignment="Right" VerticalAlignment="Top" Margin="0,4,16,0"
+              ToolTip.Tip="關於（版本、著作權與授權資訊）" AutomationProperties.Name="關於">
+        <PathIcon Data="{StaticResource IconInfo}" />
+      </Button>
     </Grid>
   </DockPanel>
 </Window>

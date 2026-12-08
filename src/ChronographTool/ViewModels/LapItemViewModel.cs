@@ -17,10 +17,13 @@ public sealed partial class LapItemViewModel(LapRecord lap) : ObservableObject
     [ObservableProperty]
     public partial bool IsSlowest { get; set; }
 
-    /// <summary>依最快／最慢圈號更新標示。</summary>
+    /// <summary>至少幾圈才標示最快／最慢；只有兩圈時「一快一慢」沒有參考價值。</summary>
+    public const int MinLapsForExtremes = 3;
+
+    /// <summary>依最快／最慢圈號更新標示（不足 <see cref="MinLapsForExtremes"/> 圈時不標示）。</summary>
     public static void MarkExtremes(IEnumerable<LapItemViewModel> items, IReadOnlyList<LapRecord> laps)
     {
-        var (fastest, slowest) = StopwatchEngine.FindExtremes(laps);
+        var (fastest, slowest) = laps.Count >= MinLapsForExtremes ? StopwatchEngine.FindExtremes(laps) : (null, null);
         foreach (var item in items)
         {
             item.IsFastest = item.Number == fastest;

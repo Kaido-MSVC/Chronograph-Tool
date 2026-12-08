@@ -27,10 +27,12 @@ public sealed class FullScreenTests : IDisposable
         return new MainWindowViewModel(records, settings, new FakeUi(), new FakeTimeProvider());
     }
 
-    [Fact]
-    public void F11_TogglesOnCountdownTab()
+    [Theory]
+    [InlineData(MainWindowViewModel.StopwatchTab)]
+    [InlineData(MainWindowViewModel.CountdownTab)]
+    public void F11_TogglesOnTimerTabs(int tab)
     {
-        var vm = Create(MainWindowViewModel.CountdownTab);
+        var vm = Create(tab);
 
         Assert.True(vm.HandleShortcut(ShortcutAction.ToggleFullScreen));
         Assert.True(vm.IsFullScreen);
@@ -49,12 +51,10 @@ public sealed class FullScreenTests : IDisposable
         Assert.False(vm.IsFullScreen);
     }
 
-    [Theory]
-    [InlineData(MainWindowViewModel.StopwatchTab)]
-    [InlineData(MainWindowViewModel.RecordsTab)]
-    public void OtherTabs_DoNotEnterFullScreen(int tab)
+    [Fact]
+    public void RecordsTab_DoesNotEnterFullScreen()
     {
-        var vm = Create(tab);
+        var vm = Create(MainWindowViewModel.RecordsTab);
 
         Assert.False(vm.HandleShortcut(ShortcutAction.ToggleFullScreen));
         vm.ToggleFullScreenCommand.Execute(null);
@@ -70,6 +70,22 @@ public sealed class FullScreenTests : IDisposable
         vm.SelectedTab = MainWindowViewModel.RecordsTab;
 
         Assert.False(vm.IsFullScreen);
+    }
+
+    [Fact]
+    public void StopwatchShortcutsStillWorkInFullScreen()
+    {
+        var vm = Create(MainWindowViewModel.StopwatchTab);
+        vm.ToggleFullScreenCommand.Execute(null);
+
+        Assert.True(vm.HandleShortcut(ShortcutAction.StartPause));
+        Assert.True(vm.Stopwatch.IsRunning);
+        Assert.True(vm.HandleShortcut(ShortcutAction.Lap));
+        Assert.True(vm.Stopwatch.HasLaps);
+        Assert.True(vm.HandleShortcut(ShortcutAction.StartPause));
+        Assert.True(vm.HandleShortcut(ShortcutAction.Reset));
+        Assert.False(vm.Stopwatch.HasStarted);
+        Assert.True(vm.IsFullScreen);
     }
 
     [Fact]

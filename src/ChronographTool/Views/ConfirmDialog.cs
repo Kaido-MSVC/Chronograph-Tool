@@ -27,8 +27,8 @@ internal sealed class ConfirmDialog : Window
 
         Content = new StackPanel
         {
-            Margin = new Thickness(24, 20),
-            Spacing = 20,
+            Margin = new Thickness(24),
+            Spacing = 24,
             Children =
             {
                 new TextBlock { Text = message, TextWrapping = Avalonia.Media.TextWrapping.Wrap },

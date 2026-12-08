@@ -34,26 +34,41 @@ internal sealed class AboutDialog : Window
         notices.Click += (_, _) => ShowText("第三方授權（THIRD-PARTY-NOTICES.txt）", "ChronographTool.THIRD-PARTY-NOTICES.txt");
         close.Click += (_, _) => Close();
 
+        // 版面與主視窗共用 Fluent 2 tokens：Title 字級的產品名稱、Card 包住授權資訊、底部按鈕列。
+        var info = new Border
+        {
+            Classes = { "card" },
+            Padding = new Thickness(16, 12),
+            Margin = new Thickness(0, 16, 0, 0),
+            Child = new StackPanel
+            {
+                Spacing = 4,
+                Children =
+                {
+                    new TextBlock { Text = copyright, TextWrapping = TextWrapping.Wrap },
+                    new TextBlock { Text = $"本程式以 {LicenseName}釋出。", TextWrapping = TextWrapping.Wrap },
+                    new TextBlock
+                    {
+                        Text = "內含的第三方元件依各自的授權提供。",
+                        TextWrapping = TextWrapping.Wrap,
+                        Classes = { "caption", "secondary" },
+                    },
+                },
+            },
+        };
+
         Content = new StackPanel
         {
-            Margin = new Thickness(24, 20),
-            Spacing = 4,
+            Margin = new Thickness(24, 20, 24, 24),
             Children =
             {
-                new TextBlock { Text = product, FontSize = 20, FontWeight = FontWeight.SemiBold },
-                new TextBlock { Text = $"版本 {GetVersion(assembly)}", Classes = { "muted" } },
-                new TextBlock { Text = copyright, Margin = new Thickness(0, 12, 0, 0) },
-                new TextBlock { Text = $"本程式以 {LicenseName}釋出。", TextWrapping = TextWrapping.Wrap },
-                new TextBlock
-                {
-                    Text = "內含的第三方元件依各自的授權提供。",
-                    TextWrapping = TextWrapping.Wrap,
-                    Classes = { "muted" },
-                },
+                new TextBlock { Text = product, Classes = { "title" } },
+                new TextBlock { Text = $"版本 {GetVersion(assembly)}", Classes = { "secondary" } },
+                info,
                 new Grid
                 {
                     ColumnDefinitions = new ColumnDefinitions("Auto,Auto,*,Auto"),
-                    Margin = new Thickness(0, 20, 0, 0),
+                    Margin = new Thickness(0, 24, 0, 0),
                     Children = { license, notices, close },
                 },
             },
@@ -119,7 +134,7 @@ internal sealed class LicenseTextDialog : Window
             TextWrapping = TextWrapping.Wrap,
             FontSize = 13,
         };
-        if (Application.Current?.TryFindResource("DigitsFont", out var font) == true && font is FontFamily family)
+        if (Application.Current?.TryFindResource("MonoFont", out var font) == true && font is FontFamily family)
             box.FontFamily = family;
         ScrollViewer.SetVerticalScrollBarVisibility(box, Avalonia.Controls.Primitives.ScrollBarVisibility.Auto);
 

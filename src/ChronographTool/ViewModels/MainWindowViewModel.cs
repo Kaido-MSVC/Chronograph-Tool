@@ -47,7 +47,7 @@ public sealed partial class MainWindowViewModel : ObservableObject
     public partial int SelectedTab { get; set; }
 
     /// <summary>
-    /// 全螢幕（只留進度環、時間與控制鈕）。視窗依此切換 WindowState，View 依此隱藏其他區塊。
+    /// 全螢幕（只留進度環、時間與控制鈕；碼表另保留計次清單）。視窗依此切換 WindowState，View 依此隱藏其他區塊。
     /// 不寫入設定：下次啟動一律回到一般版面。
     /// </summary>
     [ObservableProperty]
@@ -56,8 +56,8 @@ public sealed partial class MainWindowViewModel : ObservableObject
     /// <summary>目前分頁是否支援全螢幕。</summary>
     public bool CanFullScreen => SupportsFullScreen(SelectedTab);
 
-    /// <summary>支援全螢幕的分頁；碼表之後要支援時加在這裡，並在 StopwatchView 套用相同的 class。</summary>
-    private static bool SupportsFullScreen(int tab) => tab == CountdownTab;
+    /// <summary>支援全螢幕的分頁（碼表與計時器）；View 用 tabContent／ringBox／hideInFullScreen 這組 class 調整版面。</summary>
+    private static bool SupportsFullScreen(int tab) => tab is StopwatchTab or CountdownTab;
 
     // 切到不支援全螢幕的分頁時一併離開，避免其他分頁停在隱藏版面。
     partial void OnSelectedTabChanged(int value)

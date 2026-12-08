@@ -5,21 +5,21 @@
              x:Class="ChronographTool.Views.CountdownView"
              x:DataType="vm:CountdownViewModel">
 
-  <Grid Classes="tabContent" RowDefinitions="Auto,*,Auto,Auto,Auto" Margin="24,4,24,16">
+  <Grid Classes="tabContent" RowDefinitions="Auto,*,Auto,Auto,Auto" Margin="{StaticResource PagePadding}">
     <!-- 時間設定：開始後鎖定，重置後才能修改。 -->
-    <Border Classes="panel hideInFullScreen" Padding="16,12" IsEnabled="{Binding CanEditDuration}">
-      <StackPanel Spacing="10">
+    <Border Classes="card hideInFullScreen" Padding="{StaticResource CardPadding}" IsEnabled="{Binding CanEditDuration}">
+      <StackPanel Spacing="12">
         <WrapPanel Orientation="Horizontal">
           <TextBlock Classes="section" Text="設定時間" VerticalAlignment="Center" Margin="0,0,16,0" />
           <NumericUpDown Value="{Binding Hours}" Minimum="0" Maximum="99" Increment="1" FormatString="0"
                          Width="116" ParsingNumberStyle="Integer" />
-          <TextBlock Text="時" VerticalAlignment="Center" Margin="6,0,14,0" />
+          <TextBlock Text="時" VerticalAlignment="Center" Margin="8,0,16,0" />
           <NumericUpDown Value="{Binding Minutes}" Minimum="0" Maximum="59" Increment="1" FormatString="0"
                          Width="116" ParsingNumberStyle="Integer" />
-          <TextBlock Text="分" VerticalAlignment="Center" Margin="6,0,14,0" />
+          <TextBlock Text="分" VerticalAlignment="Center" Margin="8,0,16,0" />
           <NumericUpDown Value="{Binding Seconds}" Minimum="0" Maximum="59" Increment="1" FormatString="0"
                          Width="116" ParsingNumberStyle="Integer" />
-          <TextBlock Text="秒" VerticalAlignment="Center" Margin="6,0,0,0" />
+          <TextBlock Text="秒" VerticalAlignment="Center" Margin="8,0,0,0" />
         </WrapPanel>
         <ItemsControl ItemsSource="{Binding Presets}">
           <ItemsControl.ItemsPanel>
@@ -35,64 +35,67 @@
             </DataTemplate>
           </ItemsControl.ItemTemplate>
         </ItemsControl>
-        <TextBlock Text="{Binding InputError}" IsVisible="{Binding InputError, Converter={x:Static ObjectConverters.IsNotNull}}"
-                   Foreground="{DynamicResource SlowestBrush}" />
+        <TextBlock Classes="caption" Text="{Binding InputError}" IsVisible="{Binding InputError, Converter={x:Static ObjectConverters.IsNotNull}}"
+                   Foreground="{DynamicResource DangerForegroundBrush}" />
       </StackPanel>
     </Border>
 
-    <!-- 進度環：顯示剩餘比例；時間到轉紅。全螢幕時隨視窗等比放大。 -->
-    <Viewbox Grid.Row="1" Classes="ringBox" MinHeight="140" Stretch="Uniform" Margin="0,14,0,0">
-      <Panel Width="300" Height="300" Classes.running="{Binding IsRunning}" Classes.timeup="{Binding IsTimeUp}">
+    <!-- 進度環：顯示剩餘比例；時間到轉為危險色。全螢幕時隨視窗等比放大。 -->
+    <Viewbox Grid.Row="1" Classes="ringBox" MinHeight="140" Stretch="Uniform" Margin="0,16,0,0">
+      <Panel Classes="ringPanel" Classes.running="{Binding IsRunning}" Classes.timeup="{Binding IsTimeUp}">
         <Ellipse Classes="ringTrack" Margin="6" />
         <Arc Classes="ringValue" Margin="6" SweepAngle="{Binding Progress, Converter={x:Static views:RingAngles.Remaining}}" />
         <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center">
-          <TextBlock Classes="digits ringTime" FontSize="46" FontWeight="Light" HorizontalAlignment="Center"
-                     Text="{Binding Display, Converter={x:Static views:TimeParts.Main}}" />
-          <TextBlock Classes="digits muted" FontSize="24" FontWeight="Light" HorizontalAlignment="Center"
-                     Text="{Binding Display, Converter={x:Static views:TimeParts.Fraction}}" />
+          <TextBlock Classes="digits ringTime" Text="{Binding Display, Converter={x:Static views:TimeParts.Main}}" />
+          <TextBlock Classes="digits ringFraction" Text="{Binding Display, Converter={x:Static views:TimeParts.Fraction}}" />
         </StackPanel>
       </Panel>
     </Viewbox>
 
     <!-- 全螢幕切換：疊在進度環那一列的右上角，不佔版面。 -->
     <Button Grid.Row="1" Classes="subtle fullScreenToggle" HorizontalAlignment="Right" VerticalAlignment="Top"
-            Margin="0,14,0,0"
+            Margin="0,16,0,0"
             Command="{Binding $parent[Window].((vm:MainWindowViewModel)DataContext).ToggleFullScreenCommand}">
       <Panel>
-        <Path Classes="enterIcon"
-              Data="M1.5,5.5 V1.5 H5.5 M10.5,1.5 H14.5 V5.5 M14.5,10.5 V14.5 H10.5 M5.5,14.5 H1.5 V10.5" />
-        <Path Classes="exitIcon"
-              Data="M5.5,1.5 V5.5 H1.5 M10.5,1.5 V5.5 H14.5 M14.5,10.5 H10.5 V14.5 M1.5,10.5 H5.5 V14.5" />
+        <PathIcon Classes="enterIcon" Data="{StaticResource IconFullScreenMaximize}" />
+        <PathIcon Classes="exitIcon" Data="{StaticResource IconFullScreenMinimize}" />
       </Panel>
     </Button>
 
-    <!-- 時間到提示 -->
-    <Border Grid.Row="2" IsVisible="{Binding IsTimeUp}" Background="{DynamicResource TimeUpBrush}" CornerRadius="10"
-            Padding="16,10" HorizontalAlignment="Center" MinWidth="320" Margin="0,12,0,0">
-      <Grid ColumnDefinitions="*,Auto">
-        <TextBlock Text="時間到！已存成一筆紀錄。" FontSize="16" FontWeight="SemiBold" VerticalAlignment="Center"
-                   Foreground="{DynamicResource TimeUpTextBrush}" />
-        <Button Grid.Column="1" Content="知道了" Margin="16,0,0,0" Command="{Binding DismissTimeUpCommand}" />
+    <!-- 時間到提示（InfoBar，危險） -->
+    <Border Grid.Row="2" Classes="infoBar danger" IsVisible="{Binding IsTimeUp}"
+            HorizontalAlignment="Center" MinWidth="360" Margin="0,12,0,0">
+      <Grid ColumnDefinitions="Auto,*,Auto">
+        <PathIcon Classes="infoIcon" Data="{StaticResource IconTimer}" VerticalAlignment="Center" Margin="0,0,12,0" />
+        <TextBlock Grid.Column="1" Classes="bodyStrong" Text="時間到！已存成一筆紀錄。" VerticalAlignment="Center" />
+        <Button Grid.Column="2" Content="知道了" Margin="16,0,0,0" Command="{Binding DismissTimeUpCommand}" />
       </Grid>
     </Border>
 
-    <StackPanel Grid.Row="3" Orientation="Horizontal" HorizontalAlignment="Center" Spacing="12" Margin="0,14,0,0">
-      <Button Classes="primary accent" Content="{Binding StartPauseText}" Command="{Binding StartPauseCommand}" />
-      <Button Classes="secondary" Content="重置" Command="{Binding ResetCommand}" />
+    <StackPanel Grid.Row="3" Orientation="Horizontal" HorizontalAlignment="Center" Spacing="8" Margin="0,16,0,0">
+      <Button Classes="action accent" Command="{Binding StartPauseCommand}"
+              ToolTip.Tip="{Binding StartPauseText, StringFormat='{}{0}（空白鍵）'}"
+              AutomationProperties.Name="{Binding StartPauseText}">
+        <StackPanel Classes="iconLabel">
+          <Panel Classes="playPause" Classes.running="{Binding IsRunning}">
+            <PathIcon Classes="play" Data="{StaticResource IconPlay}" />
+            <PathIcon Classes="pause" Data="{StaticResource IconPause}" />
+          </Panel>
+          <TextBlock Text="{Binding StartPauseText}" />
+        </StackPanel>
+      </Button>
+      <Button Classes="action" Command="{Binding ResetCommand}" ToolTip.Tip="重置並存成紀錄（R）" AutomationProperties.Name="重置">
+        <StackPanel Classes="iconLabel">
+          <PathIcon Data="{StaticResource IconReset}" />
+          <TextBlock Text="重置" />
+        </StackPanel>
+      </Button>
     </StackPanel>
 
     <StackPanel Grid.Row="4" Classes="hideInFullScreen" HorizontalAlignment="Center" Spacing="8" Margin="0,12,0,0">
       <CheckBox Content="時間到時播放提示音" IsChecked="{Binding SoundEnabled}" HorizontalAlignment="Center" />
-      <StackPanel Classes="hints" Orientation="Horizontal" HorizontalAlignment="Center" Spacing="6">
-        <Border Classes="kbd"><TextBlock Text="空白鍵" /></Border>
-        <TextBlock Text="開始／暫停" Margin="0,0,8,0" />
-        <Border Classes="kbd"><TextBlock Text="R" /></Border>
-        <TextBlock Text="重置" Margin="0,0,8,0" />
-        <Border Classes="kbd"><TextBlock Text="F11" /></Border>
-        <TextBlock Text="／" />
-        <Border Classes="kbd"><TextBlock Text="F" /></Border>
-        <TextBlock Text="全螢幕　·　時間到或中途重置都會自動存成紀錄" />
-      </StackPanel>
+      <TextBlock Classes="caption tertiary" HorizontalAlignment="Center" TextAlignment="Center" TextWrapping="Wrap"
+                 Text="空白鍵 開始／暫停　·　R 重置　·　F11／F 全螢幕　·　時間到或中途重置都會自動存成紀錄" />
     </StackPanel>
   </Grid>
 </UserControl>
