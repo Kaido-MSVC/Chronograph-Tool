@@ -3,6 +3,8 @@
     <OutputType>WinExe</OutputType>
     <TargetFramework>net11.0-windows</TargetFramework>
     <LangVersion>15.0</LangVersion>
+    <!-- 可接受的最低執行階段版本：11.0.0 有已知安全性弱點，11.0.1 已修正。 -->
+    <RuntimeFrameworkVersion>11.0.1</RuntimeFrameworkVersion>
     <AssemblyName>ChronographTool</AssemblyName>
     <RootNamespace>ChronographTool</RootNamespace>
     <ApplicationManifest>app.manifest</ApplicationManifest>

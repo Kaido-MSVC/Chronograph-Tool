@@ -4,7 +4,7 @@ Windows 桌面用的碼表與倒數計時器，能自動記錄每次計時，並
 
 ## 下載
 
-1. 先安裝 [.NET 11 Desktop Runtime（x64）](https://dotnet.microsoft.com/download/dotnet/11.0)：在下載頁的「.NET Desktop Runtime」那一列，下載 Windows x64 安裝程式。已經裝過就不用再裝。
+1. 先安裝 [.NET 11 Desktop Runtime（x64）](https://dotnet.microsoft.com/download/dotnet/11.0)：在下載頁的「.NET Desktop Runtime」那一列，下載 Windows x64 安裝程式。需要 11.0.1 以上（11.0.0 有已知安全性弱點）；已經裝過 11.0.1 以上就不用再裝。
 2. 到 [最新版的 Release 頁面](https://github.com/Kaido-MSVC/Chronograph-Tool/releases/latest) 下載 `ChronographTool-<版本>-win-x64.zip`，並請比對該版發行說明裡的 SHA-256。
 3. 解壓縮後執行資料夾裡的 `ChronographTool.exe`。整個資料夾要一起保留，不要只把 exe 複製出去。
 
@@ -23,7 +23,7 @@ Windows 桌面用的碼表與倒數計時器，能自動記錄每次計時，並
   - CSV（計次明細，每圈一列：紀錄 ID、開始時間、圈號、單圈時間、累計時間）
   - JSON
 
-  CSV 為 UTF-8 with BOM，用 Excel 開啟中文不會亂碼；欄位依 RFC 4180 跳脫，換行為 CRLF。以 `=`、`+`、`-`、`@`、Tab 或 CR 開頭的欄位（例如備註）會在前面加上單引號，避免試算表把它當成公式執行；Excel 中不會顯示這個單引號。JSON 匯出保留原文。
+  CSV 為 UTF-8 with BOM，用 Excel 開啟中文不會亂碼；欄位依 RFC 4180 跳脫，換行為 CRLF。以 `=`、`+`、`-`、`@`（含全形）、Tab、CR 或 LF 開頭的欄位（例如備註）會在前面加上單引號，避免試算表把它當成公式執行；Excel 中不會顯示這個單引號。JSON 匯出保留原文。
 - **快捷鍵**（只在碼表與計時器頁有效，焦點在輸入框時不攔截）：`空白鍵` 開始／暫停，`L` 計次，`R` 重置；`F11` 或 `F` 切換全螢幕（F11 在部分筆電要配合 Fn），`Esc` 離開全螢幕；`F11` 與 `Esc` 在輸入框中也有效，`F` 則不攔截。開著注音等中文輸入法時也能用。
 - 會記住視窗位置、大小、最大化狀態、目前分頁、倒數設定與提示音開關。在最大化或全螢幕時關閉，下次仍會記得原本一般視窗的位置與大小。
 
@@ -55,7 +55,7 @@ Windows 桌面用的碼表與倒數計時器，能自動記錄每次計時，並
 | 項目 | 版本 |
 |---|---|
 | .NET SDK | 11.0.100（`global.json` 固定，`rollForward: latestPatch`） |
-| 執行階段 | Microsoft.NETCore.App 11.0.0 |
+| 執行階段 | Microsoft.NETCore.App 11.0.1 以上（`RuntimeFrameworkVersion`） |
 | TargetFramework | `net11.0-windows` |
 | C# | 15.0（`LangVersion` 明確設定；SDK 11.0.100 的預設版本，非 preview） |
 | Avalonia / Avalonia.Desktop / Avalonia.Themes.Fluent | 12.2.1 |
@@ -84,7 +84,7 @@ tests/ChronographTool.Tests/
 
 ## 建置與執行
 
-需要 .NET SDK 11.0.100。
+需要 .NET SDK 11.0.100 以上的 11.0.1xx 版；執行程式需要執行階段 11.0.1 以上（SDK 11.0.101 已內含）。
 
 ```powershell
 dotnet restore ChronographTool.slnx --locked-mode

@@ -1,5 +1,8 @@
 using System.Runtime.InteropServices;
 
+// 本組件的 P/Invoke 都是 Windows 系統 DLL，只從 System32 載入，避免載到程式資料夾裡的同名檔案。
+[assembly: DefaultDllImportSearchPaths(DllImportSearchPath.System32)]
+
 namespace ChronographTool.Services;
 
 internal static partial class NativeMethods

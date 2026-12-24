@@ -47,6 +47,12 @@ public class CsvExportTests
     [InlineData("-5 分鐘", "'-5 分鐘")]
     [InlineData("@cmd", "'@cmd")]
     [InlineData("\tx", "'\tx")]
+    [InlineData("\r=1", "'\r=1")]
+    [InlineData("\n=1", "'\n=1")]
+    [InlineData("＝1+1", "'＝1+1")]
+    [InlineData("＋1", "'＋1")]
+    [InlineData("－1", "'－1")]
+    [InlineData("＠SUM(1)", "'＠SUM(1)")]
     [InlineData("一般 = 備註", "一般 = 備註")]
     [InlineData("", "")]
     public void NeutralizeFormula_PrefixesFormulaTriggers(string input, string expected) =>

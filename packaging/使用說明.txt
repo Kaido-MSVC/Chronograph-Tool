@@ -7,7 +7,8 @@ Windows 用的碼表與倒數計時器。
   本程式需要微軟的 .NET 11 Desktop Runtime 才能執行。
   請到微軟官方下載頁，在「.NET Desktop Runtime」那一列下載 Windows「x64」安裝程式：
   https://dotnet.microsoft.com/download/dotnet/11.0
-  已經裝過的話不用重新安裝。沒裝就開啟程式時，Windows 會跳出提示要你安裝。
+  需要 11.0.1 以上的版本（11.0.0 有已知安全性弱點）；已經裝過 11.0.1 以上就不用重新安裝。
+  沒裝或版本太舊就開啟程式時，Windows 會跳出提示要你安裝。
 
 二、整個資料夾要一起保留
   ChronographTool.exe 需要同一個資料夾裡的其他檔案（.dll 等）才能執行。

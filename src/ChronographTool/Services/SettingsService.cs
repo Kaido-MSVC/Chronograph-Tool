@@ -4,7 +4,7 @@ namespace ChronographTool.Services;
 
 public sealed class SettingsService(string path)
 {
-    private readonly JsonFileStore<AppSettings> store = new(path, AppJson.Context.AppSettings, () => new AppSettings());
+    private readonly JsonFileStore<AppSettings> store = new(path, AppJson.Context.AppSettings, () => new AppSettings(), AppSettings.Validate);
     private bool canSave = true;
 
     public AppSettings Current { get; private set; } = new();
