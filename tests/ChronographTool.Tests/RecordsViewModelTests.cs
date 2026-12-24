@@ -24,7 +24,7 @@ public sealed class RecordsViewModelTests : IDisposable
 
     public RecordsViewModelTests() => Directory.CreateDirectory(directory);
 
-    public void Dispose() => Directory.Delete(directory, recursive: true);
+    public void Dispose() => TestDirectory.Delete(directory);
 
     private static SessionRecord Sample(SessionKind kind) => new()
     {

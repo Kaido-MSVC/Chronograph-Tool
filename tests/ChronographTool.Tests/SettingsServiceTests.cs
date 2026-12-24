@@ -9,7 +9,7 @@ public sealed class SettingsServiceTests : IDisposable
 
     public SettingsServiceTests() => Directory.CreateDirectory(directory);
 
-    public void Dispose() => Directory.Delete(directory, recursive: true);
+    public void Dispose() => TestDirectory.Delete(directory);
 
     [Theory]
     [InlineData("1e999", "600")]

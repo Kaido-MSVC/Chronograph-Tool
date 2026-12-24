@@ -17,7 +17,7 @@ public sealed class FullScreenTests : IDisposable
 
     public FullScreenTests() => Directory.CreateDirectory(directory);
 
-    public void Dispose() => Directory.Delete(directory, recursive: true);
+    public void Dispose() => TestDirectory.Delete(directory);
 
     private MainWindowViewModel Create(int tab)
     {
