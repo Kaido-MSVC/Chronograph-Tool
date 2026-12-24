@@ -2,13 +2,13 @@
 
 本檔記錄各版本的使用者可見變更，格式參考 [Keep a Changelog](https://keepachangelog.com/zh-TW/1.1.0/)，版本號採用 [語意化版本](https://semver.org/lang/zh-TW/)。
 
-## [未發行]
+## [1.4.1] - 2026-12-24
 
 ### 安全性
 
 - .NET 執行階段的最低版本改為 11.0.1；11.0.0 有已知安全性弱點，只裝 11.0.0 的電腦需要先更新。
 - 匯出 CSV 時，以全形 `＝`、`＋`、`－`、`＠` 或換行開頭的欄位也會加上單引號，避免試算表當成公式執行。
-- Windows 系統 DLL 只從 System32 載入，不會載到程式資料夾裡的同名檔案。
+- 本程式直接呼叫的 Windows 系統 DLL 只從 System32 載入，不會載到程式資料夾裡的同名檔案。
 
 ### 修正
 
@@ -62,6 +62,7 @@
 - 存檔失敗時保留資料並重試，CSV 匯出防公式注入。
 - MIT 授權、第三方授權聲明與「關於」對話方塊。
 
+[1.4.1]: https://github.com/Kaido-MSVC/Chronograph-Tool/compare/v1.4.0...v1.4.1
 [1.4.0]: https://github.com/Kaido-MSVC/Chronograph-Tool/compare/v1.3.0...v1.4.0
 [1.3.0]: https://github.com/Kaido-MSVC/Chronograph-Tool/compare/v1.2.0...v1.3.0
 [1.2.0]: https://github.com/Kaido-MSVC/Chronograph-Tool/compare/v1.1.0...v1.2.0
